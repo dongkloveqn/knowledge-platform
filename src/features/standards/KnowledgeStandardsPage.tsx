@@ -1,6 +1,8 @@
 import { RotateCcw } from 'lucide-react';
 import { useState } from 'react';
 import { CaseJudgmentLab } from './CaseJudgmentLab';
+import { ChallengeAccordion } from './ChallengeAccordion';
+import { DefinitionLayers } from './DefinitionLayers';
 import { StandardHero } from './StandardHero';
 
 export function KnowledgeStandardsPage() {
@@ -10,6 +12,8 @@ export function KnowledgeStandardsPage() {
     <div className="knowledge-standards-page">
       <StandardHero />
       <CaseJudgmentLab resetKey={resetKey} />
+      <DefinitionLayers />
+      <ChallengeAccordion resetKey={resetKey} />
       <button
         className="standard-reset-button"
         onClick={() => setResetKey((value) => value + 1)}

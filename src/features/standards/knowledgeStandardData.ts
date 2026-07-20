@@ -65,3 +65,115 @@ export const judgmentCases: JudgmentCase[] = [
     reason: '同时满足知识价值条件、治理准入条件和本期规定的任务验证条件。',
   },
 ];
+
+export type ChallengeItem = {
+  id: string;
+  question: string;
+  position: string;
+  evidence: string;
+  rbExample: string;
+  openBoundary: string;
+};
+
+export const challengeItems: ChallengeItem[] = [
+  {
+    id: 'business-context',
+    question: '为什么必须强调业务情境？',
+    position:
+      '相同陈述在岗位、组织、时间和任务变化后可能产生不同含义，脱离情境不能保证正确使用。',
+    evidence:
+      'ISO 30401直接强调知识支持“情境中的”有效决策和行动；情境认知研究也认为知识部分产生于其形成和使用的活动、情境与文化。',
+    rbExample: '“40%”必须说明所属绩效模型、适用岗位和生效期。',
+    openBoundary: '情境字段应强制到什么粒度，需要由企业结合风险决定。',
+  },
+  {
+    id: 'business-outcome',
+    question: '为什么知识一定要支持理解、判断、决策或行动？',
+    position:
+      '企业将知识视为资产，需要说明潜在或实际使用价值；但并非每条知识都必须直接触发执行。',
+    evidence:
+      'ISO 30401把决策和行动作为知识价值出口；Tsoukas、Cook与Brown强调知识在判断和实践中的作用。',
+    rbExample: '术语支持共同理解，规则支持判断，行动契约支持执行。',
+    openBoundary: '基础知识的价值观察周期如何设置。',
+  },
+  {
+    id: 'correct-information',
+    question: '为什么正确的信息还不一定是知识资产？',
+    position:
+      '正确是必要质量维度，但缺少复用价值或治理资格时，仍不适合长期资产化。',
+    evidence:
+      'ISO 55000把潜在或实际组织价值作为“资产”的关键特征，因此真实性不能单独完成资产判断。',
+    rbExample: '一条正确但无人需要、没有适用任务的历史字段说明。',
+    openBoundary: '潜在价值由谁提出、应在何时得到证明。',
+  },
+  {
+    id: 'missing-owner',
+    question: '没有Owner，知识就不存在了吗？',
+    position:
+      '知识可能存在，但没有责任主体时，不具备正式发布和持续维护的条件。',
+    evidence:
+      'ISO承认知识可以存在于个人、团队和组织之间；PROV-O支持责任归属。逐项指定Owner是企业治理要求，不是知识存在的前提。',
+    rbExample: '专家口头经验可以进入候选池，但不能直接成为正式绩效口径。',
+    openBoundary: '临时Owner、共同Owner和兜底责任机制如何设计。',
+  },
+  {
+    id: 'authoritative-source',
+    question: '有权威来源，为什么还不能证明正确？',
+    position:
+      '来源权威只提升可信依据，内容仍可能过期、与系统行为冲突或被错误解释。',
+    evidence:
+      'PROV-O能够证明来源和派生关系，但不提供事实真值判定；业务正确性仍需制度、系统和案例交叉验证。',
+    rbExample: '制度写40%，生产配置为45%时，平台必须暴露冲突。',
+    openBoundary: '制度、系统和专家冲突时采用怎样的裁决顺序。',
+  },
+  {
+    id: 'knowledge-card',
+    question: '知识不能独立存在，为什么还要做知识卡片？',
+    position:
+      '卡片提供稳定身份和治理入口；完整意义仍由关系、情境、证据和版本共同构成。',
+    evidence:
+      'RDF、OWL和SKOS以对象、概念和关系组织语义；对象化使知识可以治理，但不取消其关系性。',
+    rbExample: '“区域绩效分”卡片连接模型、字段、制度和消费接口。',
+    openBoundary: '卡片与知识包、知识网络之间的聚合边界。',
+  },
+  {
+    id: 'organizational-recognition',
+    question: '“组织认可”会不会垄断解释权？',
+    position:
+      '组织认可应是有证据、可申诉、可追溯的角色协作机制，而不是单个专家永久垄断。',
+    evidence:
+      '组织知识理论强调知识通过个体和群体互动得到表达、论证和放大，不能把组织认可简化为单人签字。',
+    rbExample: 'Owner提出、Reviewer审核，冲突记录保留异议及其依据。',
+    openBoundary: '最终裁决角色与跨部门仲裁机制如何确定。',
+  },
+  {
+    id: 'potential-value',
+    question: '“业务价值”短期无法量化怎么办？',
+    position:
+      '允许以预期用途和潜在价值进入候选治理，正式发布后再观察实际使用效果。',
+    evidence:
+      'ISO 55000中的资产价值既可以是实际价值，也可以是潜在价值；具体价值证明方式由组织目标决定。',
+    rbExample: '新绩效规则上线前尚无消费数据，但已有明确使用任务。',
+    openBoundary: '多久未产生价值后，知识应被降级或退出。',
+  },
+  {
+    id: 'reasonable-disagreement',
+    question: '“可共享、可协调的理解”是否仍会压制合理分歧？',
+    position:
+      '目标是让含义、证据和分歧可见，不要求所有人对开放问题得出完全相同的结论。',
+    evidence:
+      'Nonaka强调知识通过对话和互动形成；共享知识并不等于消除情境差异和合理异议。',
+    rbExample: '两个区域对异常判断存在差异时，可记录适用范围或保留并存版本。',
+    openBoundary: '什么情况下允许多个解释或版本并存。',
+  },
+  {
+    id: 'evaluation-cost',
+    question: '每条知识都持续评测，治理成本是否过高？',
+    position:
+      '应按知识风险、变化频率和消费影响分级，不要求所有知识采用同一种评测强度。',
+    evidence:
+      'ISO 30401要求维护、评审和改进知识管理体系，但具体频率和强度需结合组织情境；风险分级属于企业工程决策。',
+    rbExample: '解释型术语低频复核，能够驱动绩效调整的规则采用高强度验证。',
+    openBoundary: '风险分级方法与各等级的最低评测集合。',
+  },
+];

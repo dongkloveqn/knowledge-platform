@@ -67,4 +67,52 @@ describe('KnowledgeStandardsPage', () => {
       within(firstCard).getByRole('button', { name: '来源材料' }),
     ).toHaveAttribute('aria-pressed', 'false');
   });
+
+  it('separates the core definition from formal governance admission', () => {
+    render(<KnowledgeStandardsPage />);
+
+    expect(screen.getByText('知识资产是什么？')).toBeInTheDocument();
+    expect(screen.getByText('凭什么正式发布？')).toBeInTheDocument();
+    expect(screen.getByText(/潜在或实际业务价值/)).toBeInTheDocument();
+    expect(screen.getByText(/可说明、可追溯的依据/)).toBeInTheDocument();
+    expect(
+      screen.getByText(/知识可能客观存在，但只有满足治理准入条件/),
+    ).toBeInTheDocument();
+  });
+
+  it('expands a challenge into four explicit reasoning layers', async () => {
+    const user = userEvent.setup();
+    render(<KnowledgeStandardsPage />);
+
+    const trigger = screen.getByRole('button', {
+      name: '没有Owner，知识就不存在了吗？',
+    });
+    expect(trigger).toHaveAttribute('aria-expanded', 'false');
+
+    await user.click(trigger);
+
+    expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByText('我们的当前判断')).toBeInTheDocument();
+    expect(screen.getByText('理论或标准依据')).toBeInTheDocument();
+    expect(screen.getByText('RB具体案例')).toBeInTheDocument();
+    expect(screen.getByText('尚待企业决定的边界')).toBeInTheDocument();
+    expect(
+      screen.getByText(/知识可能存在，但没有责任主体时/),
+    ).toBeInTheDocument();
+  });
+
+  it('collapses the open challenge when the discussion is restarted', async () => {
+    const user = userEvent.setup();
+    render(<KnowledgeStandardsPage />);
+
+    const trigger = screen.getByRole('button', {
+      name: '没有Owner，知识就不存在了吗？',
+    });
+    await user.click(trigger);
+    expect(trigger).toHaveAttribute('aria-expanded', 'true');
+
+    await user.click(screen.getByRole('button', { name: '重新开始讨论' }));
+
+    expect(trigger).toHaveAttribute('aria-expanded', 'false');
+  });
 });
