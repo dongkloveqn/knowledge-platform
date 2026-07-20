@@ -2,12 +2,15 @@ import { ArrowRight, Layers3, ShieldCheck } from 'lucide-react';
 
 export function DefinitionLayers() {
   return (
-    <section className="definition-layers">
+    <section
+      aria-labelledby="definition-layers-title"
+      className="definition-layers"
+    >
       <header className="standard-section-heading">
         <span>
           <Layers3 size={15} /> 03 · 两层定义
         </span>
-        <h2>知识资产是什么，以及凭什么发布？</h2>
+        <h2 id="definition-layers-title">知识资产是什么，以及凭什么发布？</h2>
         <p>
           先判断一项内容是否具有知识资产属性，再判断它是否已经满足正式治理准入条件。
         </p>

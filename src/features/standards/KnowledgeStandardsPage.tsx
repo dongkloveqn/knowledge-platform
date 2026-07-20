@@ -2,11 +2,13 @@ import { RotateCcw } from 'lucide-react';
 import { useState } from 'react';
 import { CaseJudgmentLab } from './CaseJudgmentLab';
 import { ChallengeAccordion } from './ChallengeAccordion';
+import { ConsensusBoard } from './ConsensusBoard';
 import { DefinitionEvidence } from './DefinitionEvidence';
 import { DefinitionLayers } from './DefinitionLayers';
 import { EvidenceMatrix } from './EvidenceMatrix';
 import { RelationalKnowledgeCase } from './RelationalKnowledgeCase';
 import { StandardHero } from './StandardHero';
+import { ValidityLayers } from './ValidityLayers';
 
 export function KnowledgeStandardsPage() {
   const [resetKey, setResetKey] = useState(0);
@@ -20,6 +22,8 @@ export function KnowledgeStandardsPage() {
       <ChallengeAccordion resetKey={resetKey} />
       <EvidenceMatrix />
       <RelationalKnowledgeCase resetKey={resetKey} />
+      <ValidityLayers />
+      <ConsensusBoard />
       <button
         className="standard-reset-button"
         onClick={() => setResetKey((value) => value + 1)}

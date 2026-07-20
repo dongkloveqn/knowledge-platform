@@ -71,12 +71,23 @@ describe('KnowledgeStandardsPage', () => {
   it('separates the core definition from formal governance admission', () => {
     render(<KnowledgeStandardsPage />);
 
-    expect(screen.getByText('知识资产是什么？')).toBeInTheDocument();
-    expect(screen.getByText('凭什么正式发布？')).toBeInTheDocument();
-    expect(screen.getByText(/潜在或实际业务价值/)).toBeInTheDocument();
-    expect(screen.getByText(/可说明、可追溯的依据/)).toBeInTheDocument();
+    const definitions = screen.getByRole('region', {
+      name: '知识资产是什么，以及凭什么发布？',
+    });
     expect(
-      screen.getByText(/知识可能客观存在，但只有满足治理准入条件/),
+      within(definitions).getByText('知识资产是什么？'),
+    ).toBeInTheDocument();
+    expect(
+      within(definitions).getByText('凭什么正式发布？'),
+    ).toBeInTheDocument();
+    expect(
+      within(definitions).getByText(/潜在或实际业务价值/),
+    ).toBeInTheDocument();
+    expect(
+      within(definitions).getByText(/可说明、可追溯的依据/),
+    ).toBeInTheDocument();
+    expect(
+      within(definitions).getByText(/知识可能客观存在，但只有满足治理准入条件/),
     ).toBeInTheDocument();
   });
 
@@ -180,5 +191,29 @@ describe('KnowledgeStandardsPage', () => {
     expect(
       within(rbCase).queryByText('属于RB区域绩效模型'),
     ).not.toBeInTheDocument();
+  });
+
+  it('shows five independent validity layers and their proof boundaries', () => {
+    render(<KnowledgeStandardsPage />);
+
+    const list = screen.getByRole('list', { name: '知识资产五层有效性' });
+    expect(within(list).getAllByRole('listitem')).toHaveLength(5);
+    expect(within(list).getByText('结构合规')).toBeInTheDocument();
+    expect(within(list).getByText('语义清晰')).toBeInTheDocument();
+    expect(within(list).getByText('事实正确')).toBeInTheDocument();
+    expect(within(list).getByText('任务可用')).toBeInTheDocument();
+    expect(within(list).getByText('时间有效')).toBeInTheDocument();
+    expect(screen.getByText(/有效不是永久标签/)).toBeInTheDocument();
+  });
+
+  it('separates current consensus from the next granularity topic', () => {
+    render(<KnowledgeStandardsPage />);
+
+    expect(screen.getByText('建议本轮形成共识')).toBeInTheDocument();
+    expect(screen.getByText('明确留到下一阶段')).toBeInTheDocument();
+    expect(screen.getByText('知识资产的最小合理粒度')).toBeInTheDocument();
+    expect(
+      screen.getByText('术语、事实、规则、模型、经验和文档的分类准入'),
+    ).toBeInTheDocument();
   });
 });

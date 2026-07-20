@@ -233,6 +233,64 @@ export const contextSteps: ContextStep[] = [
   },
 ];
 
+export type ValidityLayer = {
+  title: string;
+  proves: string;
+  doesNotProve: string;
+};
+
+export const validityQuestions = [
+  '字段填写完整，能证明定义正确吗？',
+  '三位专家意见一致，能证明事实正确吗？',
+  '找到权威来源，能证明系统正在这样执行吗？',
+  'Agent忠实引用知识，能证明底层知识正确吗？',
+  '今天验证通过，能证明半年后仍然有效吗？',
+];
+
+export const validityLayers: ValidityLayer[] = [
+  {
+    title: '结构合规',
+    proves: '对象符合企业 Knowledge Profile',
+    doesNotProve: '业务事实正确',
+  },
+  {
+    title: '语义清晰',
+    proves: '不同角色理解相对稳定',
+    doesNotProve: '团队没有共同理解错误',
+  },
+  {
+    title: '事实正确',
+    proves: '与制度、系统和现实相符',
+    doesNotProve: '在目标任务中一定好用',
+  },
+  {
+    title: '任务可用',
+    proves: '可以支持指定问题或决策',
+    doesNotProve: '适用于全部其他场景',
+  },
+  {
+    title: '时间有效',
+    proves: '当前版本在当前时间仍然适用',
+    doesNotProve: '永久有效',
+  },
+];
+
+export const consensusNow = [
+  '接受“知识资产核心定义”与“正式治理准入”需要分层表达。',
+  '接受知识成为资产需要具有潜在或实际业务价值。',
+  '接受正式发布必须具备责任、依据、边界和生命周期等治理条件。',
+  '接受结构、清晰性、正确性、可用性和时间有效性需要分别验证。',
+  '接受知识有效性具有业务情境、版本和时间边界。',
+];
+
+export const nextStageTopics = [
+  '知识资产的最小合理粒度',
+  '术语、事实、规则、模型、经验和文档的分类准入',
+  '不同知识类型分别需要哪些强制字段',
+  '各项评测采用哪些指标和通过阈值',
+  '高风险行动知识是否需要更严格的准入门槛',
+];
+
 export const challengeItems: ChallengeItem[] = [
   {
     id: 'business-context',
