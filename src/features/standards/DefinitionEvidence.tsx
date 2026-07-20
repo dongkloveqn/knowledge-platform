@@ -1,4 +1,5 @@
 import { BookOpenCheck, CircleAlert, CircleCheckBig } from 'lucide-react';
+import { DefinitionEvidenceLibrary } from './DefinitionEvidenceLibrary';
 import { definitionEvidenceGroups } from './knowledgeStandardData';
 
 export function DefinitionEvidence() {
@@ -17,7 +18,11 @@ export function DefinitionEvidence() {
         </p>
       </header>
 
-      <div className="definition-evidence-grid">
+      <div
+        aria-label="定义依据摘要"
+        className="definition-evidence-grid"
+        role="group"
+      >
         {definitionEvidenceGroups.map((group) => (
           <article className="definition-evidence-card" key={group.id}>
             <header>
@@ -44,6 +49,8 @@ export function DefinitionEvidence() {
           </article>
         ))}
       </div>
+
+      <DefinitionEvidenceLibrary />
 
       <p className="definition-evidence-boundary">
         <strong>证据边界：</strong>

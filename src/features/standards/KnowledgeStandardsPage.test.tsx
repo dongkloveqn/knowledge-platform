@@ -105,8 +105,13 @@ describe('KnowledgeStandardsPage', () => {
     expect(within(evidence).getAllByText('ISO 30401')).toHaveLength(2);
     expect(within(evidence).getByText('SKOS')).toBeInTheDocument();
     expect(within(evidence).getByText('PROV-O')).toBeInTheDocument();
-    expect(within(evidence).getAllByText('支持什么')).toHaveLength(3);
-    expect(within(evidence).getAllByText('不能证明什么')).toHaveLength(3);
+    const evidenceSummary = within(evidence).getByRole('group', {
+      name: '定义依据摘要',
+    });
+    expect(within(evidenceSummary).getAllByText('支持什么')).toHaveLength(3);
+    expect(within(evidenceSummary).getAllByText('不能证明什么')).toHaveLength(
+      3,
+    );
     expect(within(evidence).getByText(/不是行业统一定义/)).toBeInTheDocument();
   });
 
@@ -133,6 +138,55 @@ describe('KnowledgeStandardsPage', () => {
         'FAIR Guiding Principles',
       ]),
     );
+  });
+
+  it('presents four groups of detailed definition evidence with source links', () => {
+    render(<KnowledgeStandardsPage />);
+    const library = screen.getByRole('region', { name: '权威依据资料库' });
+
+    expect(within(library).getByText('知识、情境与行动')).toBeInTheDocument();
+    expect(within(library).getByText('资产化与管理体系')).toBeInTheDocument();
+    expect(within(library).getByText('概念与机器表达')).toBeInTheDocument();
+    expect(within(library).getByText('追溯、校验与复用')).toBeInTheDocument();
+
+    const iso30401 = within(library).getByRole('button', {
+      name: /ISO 30401:2018/,
+    });
+    expect(iso30401).toHaveAttribute('aria-expanded', 'false');
+    expect(
+      within(library).getByRole('link', {
+        name: '查看官方原文 ISO/TC 260 知识管理工作组公开说明',
+      }),
+    ).toHaveAttribute('target', '_blank');
+  });
+
+  it('expands individual sources and supports expand all and collapse all', async () => {
+    const user = userEvent.setup();
+    render(<KnowledgeStandardsPage />);
+    const library = screen.getByRole('region', { name: '权威依据资料库' });
+    const iso30401 = within(library).getByRole('button', {
+      name: /ISO 30401:2018/,
+    });
+
+    await user.click(iso30401);
+    expect(iso30401).toHaveAttribute('aria-expanded', 'true');
+    expect(
+      within(library).getByText(/建立、实施、维护、评审和持续改进/),
+    ).toBeInTheDocument();
+
+    await user.click(
+      within(library).getByRole('button', { name: '展开全部依据' }),
+    );
+    expect(
+      within(library).getAllByRole('button', { expanded: true }),
+    ).toHaveLength(14);
+
+    await user.click(
+      within(library).getByRole('button', { name: '收起全部依据' }),
+    );
+    expect(
+      within(library).getAllByRole('button', { expanded: false }),
+    ).toHaveLength(14);
   });
 
   it('expands a challenge into four explicit reasoning layers', async () => {
