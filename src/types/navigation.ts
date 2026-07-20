@@ -5,4 +5,5 @@ export type PageId =
   | 'lifecycle'
   | 'relations'
   | 'freshness'
-  | 'consumption';
+  | 'consumption'
+  | 'standards';

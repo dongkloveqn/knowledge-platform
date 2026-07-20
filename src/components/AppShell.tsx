@@ -8,6 +8,7 @@ import {
   Layers3,
   Menu,
   RefreshCcw,
+  Scale,
   Search,
   ShieldCheck,
   Sparkles,
@@ -26,6 +27,12 @@ const navItems: { id: PageId; label: string; icon: typeof Boxes }[] = [
   { id: 'freshness', label: '保鲜与版本', icon: RefreshCcw },
   { id: 'consumption', label: '知识消费服务', icon: Waypoints },
 ];
+
+const governanceNavItems: {
+  id: PageId;
+  label: string;
+  icon: typeof Boxes;
+}[] = [{ id: 'standards', label: '知识资产标准', icon: Scale }];
 
 type AppShellProps = {
   activePage: PageId;
@@ -76,6 +83,25 @@ export function AppShell({ activePage, onNavigate, children }: AppShellProps) {
                 {item.id === 'lifecycle' && pending > 0 ? (
                   <em>{pending}</em>
                 ) : null}
+              </button>
+            );
+          })}
+          <span className="nav-section-label governance-nav-label">
+            治理方法
+          </span>
+          {governanceNavItems.map((item) => {
+            const Icon = item.icon;
+            return (
+              <button
+                className={
+                  activePage === item.id ? 'nav-item active' : 'nav-item'
+                }
+                key={item.id}
+                onClick={() => onNavigate(item.id)}
+                type="button"
+              >
+                <Icon size={18} strokeWidth={1.8} />
+                <span>{item.label}</span>
               </button>
             );
           })}
