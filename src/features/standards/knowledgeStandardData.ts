@@ -118,6 +118,121 @@ export const definitionEvidenceGroups: DefinitionEvidenceGroup[] = [
   },
 ];
 
+export type EvidenceItem = {
+  claim: string;
+  sourceName?: string;
+  url?: string;
+};
+
+export type EvidenceGroup = {
+  id: 'direct' | 'combined' | 'enterprise';
+  title: string;
+  description: string;
+  items: EvidenceItem[];
+};
+
+export const evidenceGroups: EvidenceGroup[] = [
+  {
+    id: 'direct',
+    title: '直接行业依据',
+    description: '标准或标准组织公开说明能够直接支持的原则。',
+    items: [
+      {
+        claim: '知识是支持特定情境下有效决策和行动的人或组织资产。',
+        sourceName: 'ISO 30401',
+        url: 'https://www.iso.org/standard/68683.html?browse=tc',
+      },
+      {
+        claim:
+          '组织知识存在于个人、团队和组织之内及其之间，并在互动中形成和变化。',
+        sourceName: 'ISO/TC 260',
+        url: 'https://committee.iso.org/sites/tc260/home/projects.html',
+      },
+      {
+        claim: '资产的价值可以是潜在价值或实际价值，需要结合组织目标判断。',
+        sourceName: 'ISO 55000',
+        url: 'https://www.iso.org/news/2013/12/Ref1805.html',
+      },
+    ],
+  },
+  {
+    id: 'combined',
+    title: '组合性依据',
+    description: '多个理论和技术规范共同支持，需要明确这是研究推导。',
+    items: [
+      {
+        claim: '个体知识通过组织互动被表达、论证、放大并进入组织知识网络。',
+        sourceName: 'Nonaka',
+        url: 'https://doi.org/10.1287/orsc.5.1.14',
+      },
+      {
+        claim: '知识的意义部分产生于其形成和使用的活动、情境与文化。',
+        sourceName: '情境认知研究',
+        url: 'https://doi.org/10.3102/0013189X018001032',
+      },
+      {
+        claim: '来源、派生过程和责任主体可以被机器表达和追溯。',
+        sourceName: 'PROV-O',
+        url: 'https://www.w3.org/TR/prov-o/',
+      },
+      {
+        claim: '对象结构和必要关系可以自动校验，但结构合规不等于业务内容正确。',
+        sourceName: 'SHACL',
+        url: 'https://www.w3.org/TR/shacl/',
+      },
+    ],
+  },
+  {
+    id: 'enterprise',
+    title: '企业必须自行规定',
+    description: '行业没有提供统一答案，必须通过内部共识形成可执行规则。',
+    items: [
+      { claim: '哪些类型可以准入，以及每种类型采用什么字段协议。' },
+      { claim: 'Owner、Reviewer和跨部门争议由谁负责与裁决。' },
+      { claim: '证据如何分级，可信度和健康度如何计算。' },
+      { claim: '状态、版本、生效期和复核周期如何运行。' },
+      { claim: '正式发布需要满足什么门槛。' },
+      { claim: '评测集、通过阈值和风险分级如何制定。' },
+    ],
+  },
+];
+
+export type ContextStep = {
+  text: string;
+  riskSolved: string;
+};
+
+export const contextSteps: ContextStep[] = [
+  {
+    text: '门店达成率权重为40%',
+    riskSolved: '信息不足：尚未说明它属于哪个模型。',
+  },
+  {
+    text: '属于RB区域绩效模型',
+    riskSolved: '消除跨模型误用。',
+  },
+  {
+    text: '适用于区域经理',
+    riskSolved: '消除跨岗位误用。',
+  },
+  {
+    text: '2026年上半年有效',
+    riskSolved: '消除跨时间误用。',
+  },
+  {
+    text: '来源于已审批制度和指标配置',
+    riskSolved: '补充可追溯依据，并允许发现制度与系统冲突。',
+  },
+  {
+    text: '当前发布版本为v1.0',
+    riskSolved: '避免把草案或历史版本当作当前事实。',
+  },
+  {
+    text: '用于绩效解释，不允许Agent直接修改配置',
+    riskSolved: '明确知识的消费用途和行动权限边界。',
+  },
+];
+
 export const challengeItems: ChallengeItem[] = [
   {
     id: 'business-context',

@@ -143,4 +143,42 @@ describe('KnowledgeStandardsPage', () => {
 
     expect(trigger).toHaveAttribute('aria-expanded', 'false');
   });
+
+  it('distinguishes direct support, combined support, and enterprise decisions', () => {
+    render(<KnowledgeStandardsPage />);
+
+    const matrix = screen.getByRole('region', {
+      name: '依据分层与正式引用',
+    });
+    expect(within(matrix).getByText('直接行业依据')).toBeInTheDocument();
+    expect(within(matrix).getByText('组合性依据')).toBeInTheDocument();
+    expect(within(matrix).getByText('企业必须自行规定')).toBeInTheDocument();
+    expect(
+      within(matrix).getByRole('link', { name: 'ISO 30401' }),
+    ).toHaveAttribute(
+      'href',
+      'https://www.iso.org/standard/68683.html?browse=tc',
+    );
+  });
+
+  it('builds the RB claim into a contextual knowledge unit and resets it', async () => {
+    const user = userEvent.setup();
+    render(<KnowledgeStandardsPage />);
+
+    const rbCase = screen.getByRole('region', { name: 'RB关系性案例' });
+    expect(within(rbCase).getByText('门店达成率权重为40%')).toBeInTheDocument();
+    expect(
+      within(rbCase).queryByText('属于RB区域绩效模型'),
+    ).not.toBeInTheDocument();
+
+    await user.click(
+      within(rbCase).getByRole('button', { name: '补充下一项上下文' }),
+    );
+    expect(within(rbCase).getByText('属于RB区域绩效模型')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: '重新开始讨论' }));
+    expect(
+      within(rbCase).queryByText('属于RB区域绩效模型'),
+    ).not.toBeInTheDocument();
+  });
 });

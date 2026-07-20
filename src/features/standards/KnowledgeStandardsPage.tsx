@@ -4,6 +4,8 @@ import { CaseJudgmentLab } from './CaseJudgmentLab';
 import { ChallengeAccordion } from './ChallengeAccordion';
 import { DefinitionEvidence } from './DefinitionEvidence';
 import { DefinitionLayers } from './DefinitionLayers';
+import { EvidenceMatrix } from './EvidenceMatrix';
+import { RelationalKnowledgeCase } from './RelationalKnowledgeCase';
 import { StandardHero } from './StandardHero';
 
 export function KnowledgeStandardsPage() {
@@ -16,6 +18,8 @@ export function KnowledgeStandardsPage() {
       <DefinitionLayers />
       <DefinitionEvidence />
       <ChallengeAccordion resetKey={resetKey} />
+      <EvidenceMatrix />
+      <RelationalKnowledgeCase resetKey={resetKey} />
       <button
         className="standard-reset-button"
         onClick={() => setResetKey((value) => value + 1)}

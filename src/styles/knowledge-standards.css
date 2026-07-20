@@ -114,7 +114,9 @@
 .judgment-lab,
 .definition-layers,
 .definition-evidence,
-.challenge-accordion {
+.challenge-accordion,
+.evidence-matrix,
+.relational-case {
   display: grid;
   gap: 16px;
   min-width: 0;
@@ -127,9 +129,211 @@
 
 .definition-layers,
 .definition-evidence,
-.challenge-accordion {
+.challenge-accordion,
+.evidence-matrix,
+.relational-case {
   display: grid;
   gap: 16px;
+}
+
+.evidence-matrix-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.evidence-group {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--ink-200);
+  border-radius: 13px;
+  background: var(--ink-50);
+}
+
+.evidence-group > header {
+  border-bottom: 1px solid var(--ink-200);
+  padding: 16px;
+}
+
+.evidence-group-direct > header {
+  background: #e9f7f1;
+}
+
+.evidence-group-combined > header {
+  background: var(--blue-100);
+}
+
+.evidence-group-enterprise > header {
+  background: var(--amber-100);
+}
+
+.evidence-group h3 {
+  margin: 0 0 7px;
+  color: var(--ink-950);
+  font-size: 17px;
+}
+
+.evidence-group header p,
+.evidence-group li span {
+  color: var(--ink-600);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.evidence-group header p {
+  margin: 0;
+}
+
+.evidence-group ul {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.evidence-group li {
+  display: grid;
+  gap: 6px;
+  border-bottom: 1px solid var(--ink-200);
+  padding: 13px 15px;
+}
+
+.evidence-group li:last-child {
+  border-bottom: 0;
+}
+
+.evidence-group a {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 5px;
+  color: #17684f;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.evidence-group a:hover {
+  text-decoration: underline;
+}
+
+.evidence-matrix-declaration {
+  margin: 0;
+  border-left: 4px solid var(--amber-600);
+  border-radius: 9px;
+  background: var(--amber-100);
+  color: var(--ink-700);
+  padding: 13px 15px;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.evidence-matrix-declaration strong {
+  color: var(--ink-950);
+}
+
+.relational-case-flow {
+  display: grid;
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.relational-step-wrap {
+  display: grid;
+  justify-items: center;
+}
+
+.relational-arrow {
+  margin: 4px 0;
+  color: var(--ink-400);
+}
+
+.relational-step {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  border: 1px solid var(--blue-300);
+  border-radius: 11px;
+  background: var(--surface);
+  padding: 14px 16px;
+}
+
+.relational-step.initial {
+  border-color: #e3b05c;
+  background: var(--amber-100);
+}
+
+.relational-step > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 31px;
+  height: 31px;
+  border-radius: 8px;
+  background: var(--blue-100);
+  color: var(--blue-700);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.relational-step strong {
+  color: var(--ink-950);
+  font-size: 16px;
+}
+
+.relational-step p {
+  margin: 5px 0 0;
+  color: var(--ink-600);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.relational-step > svg {
+  color: #26986f;
+}
+
+.relational-next-button {
+  display: inline-flex;
+  justify-self: center;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  border: 1px solid var(--blue-600);
+  border-radius: 9px;
+  background: var(--blue-600);
+  color: #fff;
+  padding: 0 16px;
+  font-size: 14px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.relational-case-conclusion {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  align-items: center;
+  max-width: 850px;
+  margin: 0 auto;
+  border-radius: 11px;
+  background: #17233b;
+  color: #dce6f7;
+  padding: 16px;
+}
+
+.relational-case-conclusion p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.relational-case-conclusion strong {
+  display: block;
+  margin-bottom: 3px;
+  color: #fff;
 }
 
 .definition-evidence-grid {
@@ -599,6 +803,7 @@
 
   .definition-grid,
   .definition-evidence-grid,
+  .evidence-matrix-grid,
   .challenge-detail-grid {
     grid-template-columns: 1fr;
   }
