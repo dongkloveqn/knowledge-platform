@@ -2,6 +2,7 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { KnowledgeStandardsPage } from './KnowledgeStandardsPage';
+import { definitionSourceGroups } from './knowledgeStandardData';
 
 describe('KnowledgeStandardsPage', () => {
   it('introduces the definition topic and marks granularity as the next stage', () => {
@@ -107,6 +108,31 @@ describe('KnowledgeStandardsPage', () => {
     expect(within(evidence).getAllByText('支持什么')).toHaveLength(3);
     expect(within(evidence).getAllByText('不能证明什么')).toHaveLength(3);
     expect(within(evidence).getByText(/不是行业统一定义/)).toBeInTheDocument();
+  });
+
+  it('keeps a complete and versioned definition source inventory', () => {
+    expect(definitionSourceGroups).toHaveLength(4);
+    expect(
+      definitionSourceGroups.flatMap((group) => group.sources),
+    ).toHaveLength(14);
+    expect(
+      definitionSourceGroups
+        .flatMap((group) => group.sources)
+        .map((source) => source.name),
+    ).toEqual(
+      expect.arrayContaining([
+        'ISO/TC 260 知识管理工作组公开说明',
+        'ISO 30401:2018',
+        'ISO 55000:2024',
+        'ISO 1087:2019',
+        'SKOS Reference',
+        'RDF 1.1 Concepts',
+        'OWL 2 Overview',
+        'PROV-DM / PROV-O',
+        'SHACL',
+        'FAIR Guiding Principles',
+      ]),
+    );
   });
 
   it('expands a challenge into four explicit reasoning layers', async () => {

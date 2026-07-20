@@ -118,6 +118,350 @@ export const definitionEvidenceGroups: DefinitionEvidenceGroup[] = [
   },
 ];
 
+export type DefinitionSourceKind =
+  | '直接行业依据'
+  | '组合性依据'
+  | '治理参考';
+
+export type DefinitionSource = {
+  id: string;
+  name: string;
+  publisher: string;
+  publication: string;
+  status: string;
+  kind: DefinitionSourceKind;
+  originalWording: string;
+  interpretation: string;
+  guidance: string;
+  supports: string;
+  limitation: string;
+  url: string;
+  linkLabel: '查看官方原文' | '查看论文 DOI';
+  caution?: string;
+};
+
+export type DefinitionSourceGroup = {
+  id: string;
+  title: string;
+  question: string;
+  sources: DefinitionSource[];
+};
+
+export const definitionSourceGroups: DefinitionSourceGroup[] = [
+  {
+    id: 'knowledge-context-action',
+    title: '知识、情境与行动',
+    question: '为什么知识不能脱离具体情境、组织判断和实际行动？',
+    sources: [
+      {
+        id: 'iso-tc260-public-note',
+        name: 'ISO/TC 260 知识管理工作组公开说明',
+        publisher: 'ISO/TC 260/WG 6',
+        publication: 'ISO 30401 修订项目公开说明',
+        status: '工作组公开说明；ISO 30401 修订项目仍在推进，不能替代现行标准正文。',
+        kind: '直接行业依据',
+        originalWording:
+          'Knowledge refers to understanding that enables effective context-specific decisions and action.',
+        interpretation:
+          '知识不是孤立的信息，而是能够在特定情境中支持有效决策和行动的理解。',
+        guidance:
+          '内部定义需要保留业务情境、适用边界和价值出口，不能只判断一句话是否正确。',
+        supports:
+          '直接支持“特定业务情境”“理解、决策或行动”，并说明知识会随时间和外部事件变化。',
+        limitation:
+          '工作组说明没有规定企业知识资产的字段、Owner、审核角色和正式发布门槛。',
+        url: 'https://committee.iso.org/sites/tc260/home/projects.html',
+        linkLabel: '查看官方原文',
+      },
+      {
+        id: 'tsoukas-vladimirou-2001',
+        name: 'Tsoukas & Vladimirou — What is Organizational Knowledge?',
+        publisher: 'Journal of Management Studies',
+        publication: '2001 · 38(7): 973–993',
+        status: '同行评审组织知识研究；DOI 10.1111/1467-6486.00268。',
+        kind: '组合性依据',
+        originalWording:
+          'Knowledge is the individual capability to draw distinctions, within a domain of action, based on an appreciation of context or theory.',
+        interpretation:
+          '知识体现为在行动领域中依据情境或理论作出区分和判断的能力。',
+        guidance:
+          '知识单元应说明它帮助谁在什么场景作出什么区分，而不是只保存脱离使用的问题答案。',
+        supports:
+          '支持知识的情境性、判断性和组织成员共同理解，也支持将实践规则显性化。',
+        limitation:
+          '这是一项理论研究，不是知识资产工程协议，不能直接给出准入字段和评测阈值。',
+        url: 'https://doi.org/10.1111/1467-6486.00268',
+        linkLabel: '查看论文 DOI',
+      },
+      {
+        id: 'nonaka-1994',
+        name: 'Nonaka — A Dynamic Theory of Organizational Knowledge Creation',
+        publisher: 'Organization Science',
+        publication: '1994 · 5(1): 14–37',
+        status: '同行评审组织知识创造研究；DOI 10.1287/orsc.5.1.14。',
+        kind: '组合性依据',
+        originalWording:
+          'Organizational knowledge is created through a continuous dialogue between tacit and explicit knowledge.',
+        interpretation:
+          '组织知识通过隐性知识与显性知识的持续对话形成，组织会表达和放大个人知识。',
+        guidance:
+          '专家经验或 AI 抽取只能先进入候选池，还要经过外显、论证和组织确认。',
+        supports:
+          '支持“组织形成、获得或认可”，以及候选知识需要从个人表达进入组织共识。',
+        limitation:
+          '论文没有规定企业中由谁审核、何时发布，也不能证明一次显性化已经完成治理。',
+        url: 'https://doi.org/10.1287/orsc.5.1.14',
+        linkLabel: '查看论文 DOI',
+      },
+      {
+        id: 'cook-brown-1999',
+        name: 'Cook & Brown — Bridging Epistemologies',
+        publisher: 'Organization Science',
+        publication: '1999 · 10(4): 381–400',
+        status: '同行评审知识与实践研究；DOI 10.1287/orsc.10.4.381。',
+        kind: '组合性依据',
+        originalWording:
+          'Knowledge is a tool of knowing, and knowing is an aspect of our interaction with the social and physical world.',
+        interpretation:
+          '知识是实践中“知道如何做”的工具，实际 knowing 则发生在人与社会、物理世界的互动中。',
+        guidance:
+          '知识资产不能只做静态结构检查，还应通过真实任务验证它是否能帮助理解、判断或行动。',
+        supports:
+          '支持知识与实践、任务效果和持续学习之间的联系。',
+        limitation:
+          '不能据此要求所有知识都直接触发执行；术语等基础知识也可以通过间接价值成立。',
+        url: 'https://doi.org/10.1287/orsc.10.4.381',
+        linkLabel: '查看论文 DOI',
+      },
+    ],
+  },
+  {
+    id: 'asset-management-system',
+    title: '资产化与管理体系',
+    question: '为什么知识不仅要被记录，还要围绕价值和生命周期持续治理？',
+    sources: [
+      {
+        id: 'iso-30401-2018',
+        name: 'ISO 30401:2018',
+        publisher: 'International Organization for Standardization',
+        publication: 'Edition 1 · 2018-11',
+        status: 'Published；2018 版仍为现行发布版，同时 ISO/CD 30401 修订项目正在推进。',
+        kind: '直接行业依据',
+        originalWording:
+          'This document sets requirements and provides guidelines for establishing, implementing, maintaining, reviewing and improving an effective management system for knowledge management.',
+        interpretation:
+          '知识管理不是一次性入库，而是需要建立、实施、维护、评审和持续改进的管理体系。',
+        guidance:
+          '正式知识资产必须进入责任、状态、审核、保鲜、版本和改进机制。',
+        supports:
+          '直接支持知识管理体系及持续维护、评审和改进的必要性。',
+        limitation:
+          'ISO 30401 没有给出本平台统一的知识卡片字段，也没有规定可信度计算公式。',
+        url: 'https://www.iso.org/standard/68683.html',
+        linkLabel: '查看官方原文',
+      },
+      {
+        id: 'iso-55000-2024',
+        name: 'ISO 55000:2024',
+        publisher: 'International Organization for Standardization',
+        publication: 'Edition 2 · 2024-07',
+        status: 'Published；ISO 55000 第二版，标准阶段 60.60。',
+        kind: '直接行业依据',
+        originalWording:
+          'It establishes the framework for organizations to effectively manage their assets over their life cycles.',
+        interpretation:
+          '资产应在全生命周期内被系统管理，并服务于组织目标和价值实现。',
+        guidance:
+          '知识之所以被称为资产，不只是因为内容存在，而是因为组织要识别价值并承担生命周期治理成本。',
+        supports:
+          '支持“资产化”需要组织目标、价值实现和全生命周期管理。',
+        limitation:
+          'ISO 55000 面向一般资产管理，并没有把所有知识直接定义为资产，也没有定义知识资产准入规则。',
+        url: 'https://www.iso.org/standard/83053.html',
+        linkLabel: '查看官方原文',
+      },
+      {
+        id: 'iso-9001-apg-guidance',
+        name: 'ISO 9001 APG — Guidance on Organizational Knowledge',
+        publisher: 'ISO 9001 Auditing Practices Group',
+        publication: 'Edition 1 · 2016-01-13',
+        status: '公开审核实践材料，仅用于教育与沟通。',
+        kind: '治理参考',
+        originalWording:
+          'For tacit or shared knowledge, or knowledge from experience, document control is not sufficient to make it available and useable.',
+        interpretation:
+          '隐性知识、共享知识和经验知识不能仅靠文档控制变得可获得、可使用。',
+        guidance:
+          '文档应作为来源材料；需要进一步提取知识单元、明确责任和边界，并验证使用效果。',
+        supports:
+          '支持“文档不天然等于知识资产”，以及确定、提供、保存、保护、获取和更新知识的治理关注。',
+        limitation:
+          '不能把这份指南当作 ISO 9001 正式条款，也不能据此声称存在统一的知识资产对象协议。',
+        url: 'https://committee.iso.org/files/live/sites/tc176/files/PDF%20APG%20New%20Disclaimer%2012-2023/ISO-TC%20176-TF_APG-OrganizationalKnowledge2015.pdf',
+        linkLabel: '查看官方原文',
+        caution:
+          '重要边界：这是教育与沟通材料，不是 ISO 9001 正文，且未经 ISO、ISO/TC 176 或 IAF 正式背书。',
+      },
+    ],
+  },
+  {
+    id: 'concept-machine-expression',
+    title: '概念与机器表达',
+    question: '知识怎样从自然语言材料变成稳定、清晰、可关联的机器对象？',
+    sources: [
+      {
+        id: 'iso-1087-2019',
+        name: 'ISO 1087:2019',
+        publisher: 'International Organization for Standardization',
+        publication: 'Edition 2 · 2019-09',
+        status: 'Published；2025 年复审确认继续有效，阶段 90.93。',
+        kind: '直接行业依据',
+        originalWording:
+          'This document establishes basic terms and definitions for terminology work and terminology science.',
+        interpretation:
+          '术语治理需要区分概念、名称和定义，并使用一致的术语工作基础。',
+        guidance:
+          '知识资产中的术语应具有明确概念、首选名称、定义和使用范围，不能只登记一个词。',
+        supports:
+          '支持概念与术语规范化，以及定义需要可被组织共同理解。',
+        limitation:
+          'ISO 1087 是术语工作词汇标准，不定义企业知识资产，也不验证具体业务定义正确。',
+        url: 'https://www.iso.org/standard/62330.html',
+        linkLabel: '查看官方原文',
+      },
+      {
+        id: 'w3c-skos-reference',
+        name: 'SKOS Reference',
+        publisher: 'World Wide Web Consortium',
+        publication: 'W3C Recommendation · 2009-08-18',
+        status: 'W3C Recommendation；用于表示词表、分类体系和其他知识组织系统。',
+        kind: '直接行业依据',
+        originalWording:
+          'A SKOS concept can be viewed as an idea or notion; a unit of thought.',
+        interpretation:
+          'SKOS 将概念视为一个思维单元，并支持名称、定义、范围说明和概念关系。',
+        guidance:
+          '企业知识对象需要稳定身份、清晰标签、范围和关系；不同系统才能对同一概念形成一致引用。',
+        supports:
+          '支持术语、概念体系和语义关系的机器可读表达。',
+        limitation:
+          'SKOS 明确指出“思维单元”的划分具有主观性，因此它不能替企业决定知识的合理粒度。',
+        url: 'https://www.w3.org/TR/skos-reference/',
+        linkLabel: '查看官方原文',
+      },
+      {
+        id: 'w3c-rdf-11-concepts',
+        name: 'RDF 1.1 Concepts',
+        publisher: 'World Wide Web Consortium',
+        publication: 'W3C Recommendation · 2014-02-25',
+        status: '稳定 W3C Recommendation；RDF 1.1 核心概念规范。',
+        kind: '直接行业依据',
+        originalWording:
+          'RDF graphs are sets of subject-predicate-object triples.',
+        interpretation:
+          'RDF 通过主体—谓词—客体三元组表达资源和关系，并能组织来自多个来源的图。',
+        guidance:
+          '知识卡片应有稳定标识，并通过关系连接对象、来源、证据、版本和消费用途。',
+        supports:
+          '支持知识对象的稳定标识、关系表达、多来源组织和时间快照。',
+        limitation:
+          'RDF 负责表达陈述，不负责证明陈述在现实世界中为真。',
+        url: 'https://www.w3.org/TR/rdf11-concepts/',
+        linkLabel: '查看官方原文',
+      },
+      {
+        id: 'w3c-owl-2-overview',
+        name: 'OWL 2 Overview',
+        publisher: 'World Wide Web Consortium',
+        publication: 'Second Edition · W3C Recommendation · 2012-12-11',
+        status: '稳定 W3C Recommendation；OWL 2 第二版概览。',
+        kind: '直接行业依据',
+        originalWording:
+          'OWL 2 ontologies provide classes, properties, individuals, and data values.',
+        interpretation:
+          'OWL 2 为类、属性、个体和数据值提供具有形式语义的本体表达。',
+        guidance:
+          '当知识需要精确类型、约束和推理时，可以在 RDF 关系基础上进一步使用形式化本体。',
+        supports:
+          '支持概念模型、约束和可解释推理的机器表达。',
+        limitation:
+          '逻辑一致只能证明模型内部没有特定矛盾，不能自动证明底层业务事实正确。',
+        url: 'https://www.w3.org/TR/owl2-overview/',
+        linkLabel: '查看官方原文',
+      },
+    ],
+  },
+  {
+    id: 'provenance-validation-reuse',
+    title: '追溯、校验与复用',
+    question: '如何证明知识来源可追溯、结构可校验，并能被人和机器复用？',
+    sources: [
+      {
+        id: 'w3c-prov-dm-o',
+        name: 'PROV-DM / PROV-O',
+        publisher: 'World Wide Web Consortium',
+        publication: 'W3C Recommendations · 2013-04-30',
+        status: '稳定 W3C Recommendations；PROV-DM 为概念模型，PROV-O 为 OWL 2 编码。',
+        kind: '直接行业依据',
+        originalWording:
+          'Provenance is information about entities, activities, and people involved in producing a piece of data or thing.',
+        interpretation:
+          '来源信息描述某个数据或对象由哪些实体、活动和人员参与产生。',
+        guidance:
+          '知识资产应连接来源、生成活动、责任主体、派生对象和版本，使评审人能够追溯“为什么这样说”。',
+        supports:
+          '支持来源、派生、生成、责任和来源自身的追溯，也支持据此评估可靠性。',
+        limitation:
+          '来源链完整不等于内容为真；权威来源也可能过期、冲突或被错误解释。',
+        url: 'https://www.w3.org/TR/prov-dm/',
+        linkLabel: '查看官方原文',
+      },
+      {
+        id: 'w3c-shacl-2017',
+        name: 'SHACL',
+        publisher: 'World Wide Web Consortium',
+        publication: 'W3C Recommendation · 2017-07-20',
+        status: '采用稳定的 2017 W3C Recommendation 作为本页依据。',
+        kind: '直接行业依据',
+        originalWording:
+          'SHACL is a language for describing and validating RDF graphs.',
+        interpretation:
+          'SHACL 可以声明 RDF 图的结构约束，并输出合规结果与具体违规项。',
+        guidance:
+          '企业可以把必填字段、数据类型、关系数量和允许值转成机器可执行的准入检查。',
+        supports:
+          '支持结构合规、完整性和部分语义约束的自动验证。',
+        limitation:
+          '通过 SHACL 只能证明符合既定结构，不能代替业务专家、制度和生产系统验证事实正确性。',
+        url: 'https://www.w3.org/TR/shacl/',
+        linkLabel: '查看官方原文',
+        caution:
+          '版本边界：本页采用 2017 Recommendation，未将仍在演进的 SHACL 1.2 草案作为正式标准。',
+      },
+      {
+        id: 'fair-guiding-principles-2016',
+        name: 'FAIR Guiding Principles',
+        publisher: 'Scientific Data · Wilkinson et al.',
+        publication: '2016 · Article 160018',
+        status: '同行评审指导原则；DOI 10.1038/sdata.2016.18。',
+        kind: '治理参考',
+        originalWording: 'Findable, Accessible, Interoperable and Reusable.',
+        interpretation:
+          '数字对象及其元数据应可发现、可访问、可互操作、可复用，并同时面向人和机器。',
+        guidance:
+          '正式知识资产要有稳定标识、丰富元数据、访问规则、共享语义、来源和复用说明。',
+        supports:
+          '支持从发现、访问、互操作和复用角度设计知识消费质量。',
+        limitation:
+          'FAIR 是指导原则，不是企业知识资产定义；FAIR 程度高也不等于业务事实正确。',
+        url: 'https://doi.org/10.1038/sdata.2016.18',
+        linkLabel: '查看论文 DOI',
+        caution: '性质边界：FAIR 是指导原则，不是企业知识资产标准。',
+      },
+    ],
+  },
+];
+
 export type EvidenceItem = {
   claim: string;
   sourceName?: string;
