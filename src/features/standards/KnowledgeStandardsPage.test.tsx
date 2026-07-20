@@ -105,7 +105,7 @@ describe('KnowledgeStandardsPage', () => {
     expect(within(evidence).getAllByText('ISO 30401')).toHaveLength(2);
     expect(within(evidence).getByText('SKOS')).toBeInTheDocument();
     expect(within(evidence).getByText('PROV-O')).toBeInTheDocument();
-    const evidenceSummary = within(evidence).getByRole('group', {
+    const evidenceSummary = within(evidence).getByRole('region', {
       name: '定义依据摘要',
     });
     expect(within(evidenceSummary).getAllByText('支持什么')).toHaveLength(3);

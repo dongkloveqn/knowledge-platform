@@ -18,11 +18,7 @@ export function DefinitionEvidence() {
         </p>
       </header>
 
-      <div
-        aria-label="定义依据摘要"
-        className="definition-evidence-grid"
-        role="group"
-      >
+      <section aria-label="定义依据摘要" className="definition-evidence-grid">
         {definitionEvidenceGroups.map((group) => (
           <article className="definition-evidence-card" key={group.id}>
             <header>
@@ -48,7 +44,7 @@ export function DefinitionEvidence() {
             </div>
           </article>
         ))}
-      </div>
+      </section>
 
       <DefinitionEvidenceLibrary />
 

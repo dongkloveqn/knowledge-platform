@@ -118,10 +118,7 @@ export const definitionEvidenceGroups: DefinitionEvidenceGroup[] = [
   },
 ];
 
-export type DefinitionSourceKind =
-  | '直接行业依据'
-  | '组合性依据'
-  | '治理参考';
+export type DefinitionSourceKind = '直接行业依据' | '组合性依据' | '治理参考';
 
 export type DefinitionSource = {
   id: string;
@@ -158,7 +155,8 @@ export const definitionSourceGroups: DefinitionSourceGroup[] = [
         name: 'ISO/TC 260 知识管理工作组公开说明',
         publisher: 'ISO/TC 260/WG 6',
         publication: 'ISO 30401 修订项目公开说明',
-        status: '工作组公开说明；ISO 30401 修订项目仍在推进，不能替代现行标准正文。',
+        status:
+          '工作组公开说明；ISO 30401 修订项目仍在推进，不能替代现行标准正文。',
         kind: '直接行业依据',
         originalWording:
           'Knowledge refers to understanding that enables effective context-specific decisions and action.',
@@ -226,8 +224,7 @@ export const definitionSourceGroups: DefinitionSourceGroup[] = [
           '知识是实践中“知道如何做”的工具，实际 knowing 则发生在人与社会、物理世界的互动中。',
         guidance:
           '知识资产不能只做静态结构检查，还应通过真实任务验证它是否能帮助理解、判断或行动。',
-        supports:
-          '支持知识与实践、任务效果和持续学习之间的联系。',
+        supports: '支持知识与实践、任务效果和持续学习之间的联系。',
         limitation:
           '不能据此要求所有知识都直接触发执行；术语等基础知识也可以通过间接价值成立。',
         url: 'https://doi.org/10.1287/orsc.10.4.381',
@@ -245,7 +242,8 @@ export const definitionSourceGroups: DefinitionSourceGroup[] = [
         name: 'ISO 30401:2018',
         publisher: 'International Organization for Standardization',
         publication: 'Edition 1 · 2018-11',
-        status: 'Published；2018 版仍为现行发布版，同时 ISO/CD 30401 修订项目正在推进。',
+        status:
+          'Published；2018 版仍为现行发布版，同时 ISO/CD 30401 修订项目正在推进。',
         kind: '直接行业依据',
         originalWording:
           'This document sets requirements and provides guidelines for establishing, implementing, maintaining, reviewing and improving an effective management system for knowledge management.',
@@ -253,8 +251,7 @@ export const definitionSourceGroups: DefinitionSourceGroup[] = [
           '知识管理不是一次性入库，而是需要建立、实施、维护、评审和持续改进的管理体系。',
         guidance:
           '正式知识资产必须进入责任、状态、审核、保鲜、版本和改进机制。',
-        supports:
-          '直接支持知识管理体系及持续维护、评审和改进的必要性。',
+        supports: '直接支持知识管理体系及持续维护、评审和改进的必要性。',
         limitation:
           'ISO 30401 没有给出本平台统一的知识卡片字段，也没有规定可信度计算公式。',
         url: 'https://www.iso.org/standard/68683.html',
@@ -273,8 +270,7 @@ export const definitionSourceGroups: DefinitionSourceGroup[] = [
           '资产应在全生命周期内被系统管理，并服务于组织目标和价值实现。',
         guidance:
           '知识之所以被称为资产，不只是因为内容存在，而是因为组织要识别价值并承担生命周期治理成本。',
-        supports:
-          '支持“资产化”需要组织目标、价值实现和全生命周期管理。',
+        supports: '支持“资产化”需要组织目标、价值实现和全生命周期管理。',
         limitation:
           'ISO 55000 面向一般资产管理，并没有把所有知识直接定义为资产，也没有定义知识资产准入规则。',
         url: 'https://www.iso.org/standard/83053.html',
@@ -322,8 +318,7 @@ export const definitionSourceGroups: DefinitionSourceGroup[] = [
           '术语治理需要区分概念、名称和定义，并使用一致的术语工作基础。',
         guidance:
           '知识资产中的术语应具有明确概念、首选名称、定义和使用范围，不能只登记一个词。',
-        supports:
-          '支持概念与术语规范化，以及定义需要可被组织共同理解。',
+        supports: '支持概念与术语规范化，以及定义需要可被组织共同理解。',
         limitation:
           'ISO 1087 是术语工作词汇标准，不定义企业知识资产，也不验证具体业务定义正确。',
         url: 'https://www.iso.org/standard/62330.html',
@@ -334,7 +329,8 @@ export const definitionSourceGroups: DefinitionSourceGroup[] = [
         name: 'SKOS Reference',
         publisher: 'World Wide Web Consortium',
         publication: 'W3C Recommendation · 2009-08-18',
-        status: 'W3C Recommendation；用于表示词表、分类体系和其他知识组织系统。',
+        status:
+          'W3C Recommendation；用于表示词表、分类体系和其他知识组织系统。',
         kind: '直接行业依据',
         originalWording:
           'A SKOS concept can be viewed as an idea or notion; a unit of thought.',
@@ -342,8 +338,7 @@ export const definitionSourceGroups: DefinitionSourceGroup[] = [
           'SKOS 将概念视为一个思维单元，并支持名称、定义、范围说明和概念关系。',
         guidance:
           '企业知识对象需要稳定身份、清晰标签、范围和关系；不同系统才能对同一概念形成一致引用。',
-        supports:
-          '支持术语、概念体系和语义关系的机器可读表达。',
+        supports: '支持术语、概念体系和语义关系的机器可读表达。',
         limitation:
           'SKOS 明确指出“思维单元”的划分具有主观性，因此它不能替企业决定知识的合理粒度。',
         url: 'https://www.w3.org/TR/skos-reference/',
@@ -362,10 +357,8 @@ export const definitionSourceGroups: DefinitionSourceGroup[] = [
           'RDF 通过主体—谓词—客体三元组表达资源和关系，并能组织来自多个来源的图。',
         guidance:
           '知识卡片应有稳定标识，并通过关系连接对象、来源、证据、版本和消费用途。',
-        supports:
-          '支持知识对象的稳定标识、关系表达、多来源组织和时间快照。',
-        limitation:
-          'RDF 负责表达陈述，不负责证明陈述在现实世界中为真。',
+        supports: '支持知识对象的稳定标识、关系表达、多来源组织和时间快照。',
+        limitation: 'RDF 负责表达陈述，不负责证明陈述在现实世界中为真。',
         url: 'https://www.w3.org/TR/rdf11-concepts/',
         linkLabel: '查看官方原文',
       },
@@ -382,8 +375,7 @@ export const definitionSourceGroups: DefinitionSourceGroup[] = [
           'OWL 2 为类、属性、个体和数据值提供具有形式语义的本体表达。',
         guidance:
           '当知识需要精确类型、约束和推理时，可以在 RDF 关系基础上进一步使用形式化本体。',
-        supports:
-          '支持概念模型、约束和可解释推理的机器表达。',
+        supports: '支持概念模型、约束和可解释推理的机器表达。',
         limitation:
           '逻辑一致只能证明模型内部没有特定矛盾，不能自动证明底层业务事实正确。',
         url: 'https://www.w3.org/TR/owl2-overview/',
@@ -401,7 +393,8 @@ export const definitionSourceGroups: DefinitionSourceGroup[] = [
         name: 'PROV-DM / PROV-O',
         publisher: 'World Wide Web Consortium',
         publication: 'W3C Recommendations · 2013-04-30',
-        status: '稳定 W3C Recommendations；PROV-DM 为概念模型，PROV-O 为 OWL 2 编码。',
+        status:
+          '稳定 W3C Recommendations；PROV-DM 为概念模型，PROV-O 为 OWL 2 编码。',
         kind: '直接行业依据',
         originalWording:
           'Provenance is information about entities, activities, and people involved in producing a piece of data or thing.',
@@ -429,8 +422,7 @@ export const definitionSourceGroups: DefinitionSourceGroup[] = [
           'SHACL 可以声明 RDF 图的结构约束，并输出合规结果与具体违规项。',
         guidance:
           '企业可以把必填字段、数据类型、关系数量和允许值转成机器可执行的准入检查。',
-        supports:
-          '支持结构合规、完整性和部分语义约束的自动验证。',
+        supports: '支持结构合规、完整性和部分语义约束的自动验证。',
         limitation:
           '通过 SHACL 只能证明符合既定结构，不能代替业务专家、制度和生产系统验证事实正确性。',
         url: 'https://www.w3.org/TR/shacl/',
@@ -450,8 +442,7 @@ export const definitionSourceGroups: DefinitionSourceGroup[] = [
           '数字对象及其元数据应可发现、可访问、可互操作、可复用，并同时面向人和机器。',
         guidance:
           '正式知识资产要有稳定标识、丰富元数据、访问规则、共享语义、来源和复用说明。',
-        supports:
-          '支持从发现、访问、互操作和复用角度设计知识消费质量。',
+        supports: '支持从发现、访问、互操作和复用角度设计知识消费质量。',
         limitation:
           'FAIR 是指导原则，不是企业知识资产定义；FAIR 程度高也不等于业务事实正确。',
         url: 'https://doi.org/10.1038/sdata.2016.18',

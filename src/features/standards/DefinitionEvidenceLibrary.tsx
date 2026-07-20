@@ -98,11 +98,10 @@ export function DefinitionEvidenceLibrary() {
                     </button>
 
                     {expanded ? (
-                      <div
+                      <section
                         aria-label={`${source.name} 依据详情`}
                         className="definition-source-detail"
                         id={panelId}
-                        role="region"
                       >
                         <p className="definition-source-status">
                           <strong>当前状态</strong>
@@ -144,7 +143,7 @@ export function DefinitionEvidenceLibrary() {
                           {source.linkLabel}
                           <ExternalLink size={14} />
                         </a>
-                      </div>
+                      </section>
                     ) : null}
                   </article>
                 );
