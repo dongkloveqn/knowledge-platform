@@ -1,9 +1,22 @@
+import { RotateCcw } from 'lucide-react';
+import { useState } from 'react';
+import { CaseJudgmentLab } from './CaseJudgmentLab';
 import { StandardHero } from './StandardHero';
 
 export function KnowledgeStandardsPage() {
+  const [resetKey, setResetKey] = useState(0);
+
   return (
     <div className="knowledge-standards-page">
       <StandardHero />
+      <CaseJudgmentLab resetKey={resetKey} />
+      <button
+        className="standard-reset-button"
+        onClick={() => setResetKey((value) => value + 1)}
+        type="button"
+      >
+        <RotateCcw size={16} /> 重新开始讨论
+      </button>
     </div>
   );
 }

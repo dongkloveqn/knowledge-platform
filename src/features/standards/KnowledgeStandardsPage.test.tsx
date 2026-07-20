@@ -1,4 +1,5 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { KnowledgeStandardsPage } from './KnowledgeStandardsPage';
 
@@ -18,5 +19,52 @@ describe('KnowledgeStandardsPage', () => {
     expect(
       screen.getByText('被记录下来的内容就是知识吗？'),
     ).toBeInTheDocument();
+  });
+
+  it('keeps the participant choice and reveals the platform recommendation', async () => {
+    const user = userEvent.setup();
+    render(<KnowledgeStandardsPage />);
+
+    const card = screen.getByRole('article', {
+      name: '“门店达成率权重为40%”',
+    });
+    const reveal = within(card).getByRole('button', {
+      name: '查看平台判断',
+    });
+    expect(reveal).toBeDisabled();
+
+    await user.click(
+      within(card).getByRole('button', { name: '正式知识资产' }),
+    );
+    await user.click(reveal);
+
+    expect(
+      within(card).getByRole('button', { name: '正式知识资产' }),
+    ).toHaveAttribute('aria-pressed', 'true');
+    expect(within(card).getByText('平台建议：候选知识')).toBeInTheDocument();
+    expect(
+      within(card).getByText(/缺少所属模型、岗位、时间/),
+    ).toBeInTheDocument();
+  });
+
+  it('resets all workshop choices', async () => {
+    const user = userEvent.setup();
+    render(<KnowledgeStandardsPage />);
+
+    const firstCard = screen.getByRole('article', {
+      name: '一份已经审批的绩效制度文档',
+    });
+    await user.click(
+      within(firstCard).getByRole('button', { name: '来源材料' }),
+    );
+    expect(
+      within(firstCard).getByRole('button', { name: '来源材料' }),
+    ).toHaveAttribute('aria-pressed', 'true');
+
+    await user.click(screen.getByRole('button', { name: '重新开始讨论' }));
+
+    expect(
+      within(firstCard).getByRole('button', { name: '来源材料' }),
+    ).toHaveAttribute('aria-pressed', 'false');
   });
 });
