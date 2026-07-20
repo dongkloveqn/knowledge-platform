@@ -80,6 +80,24 @@ describe('KnowledgeStandardsPage', () => {
     ).toBeInTheDocument();
   });
 
+  it('traces the definition to standards, research, and enterprise decisions', () => {
+    render(<KnowledgeStandardsPage />);
+
+    const evidence = screen.getByRole('region', {
+      name: '定义依据与推导边界',
+    });
+
+    expect(within(evidence).getByText('知识本质依据')).toBeInTheDocument();
+    expect(within(evidence).getByText('知识表达依据')).toBeInTheDocument();
+    expect(within(evidence).getByText('企业治理依据')).toBeInTheDocument();
+    expect(within(evidence).getAllByText('ISO 30401')).toHaveLength(2);
+    expect(within(evidence).getByText('SKOS')).toBeInTheDocument();
+    expect(within(evidence).getByText('PROV-O')).toBeInTheDocument();
+    expect(within(evidence).getAllByText('支持什么')).toHaveLength(3);
+    expect(within(evidence).getAllByText('不能证明什么')).toHaveLength(3);
+    expect(within(evidence).getByText(/不是行业统一定义/)).toBeInTheDocument();
+  });
+
   it('expands a challenge into four explicit reasoning layers', async () => {
     const user = userEvent.setup();
     render(<KnowledgeStandardsPage />);
@@ -99,6 +117,16 @@ describe('KnowledgeStandardsPage', () => {
     expect(
       screen.getByText(/知识可能存在，但没有责任主体时/),
     ).toBeInTheDocument();
+
+    const detail = screen.getByRole('region', {
+      name: '没有Owner，知识就不存在了吗？依据详情',
+    });
+    expect(within(detail).getByText('ISO 30401')).toHaveClass(
+      'challenge-source-chip',
+    );
+    expect(within(detail).getByText('PROV-O')).toHaveClass(
+      'challenge-source-chip',
+    );
   });
 
   it('collapses the open challenge when the discussion is restarted', async () => {

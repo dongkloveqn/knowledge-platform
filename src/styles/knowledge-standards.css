@@ -113,6 +113,7 @@
 
 .judgment-lab,
 .definition-layers,
+.definition-evidence,
 .challenge-accordion {
   display: grid;
   gap: 16px;
@@ -125,9 +126,107 @@
 }
 
 .definition-layers,
+.definition-evidence,
 .challenge-accordion {
   display: grid;
   gap: 16px;
+}
+
+.definition-evidence-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.definition-evidence-card {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  min-width: 0;
+  border: 1px solid var(--ink-200);
+  border-top: 4px solid #26986f;
+  border-radius: 13px;
+  background: linear-gradient(160deg, #f0faf6, var(--surface) 38%);
+  padding: 17px;
+}
+
+.definition-evidence-card header small {
+  color: #26785f;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.definition-evidence-card h3 {
+  margin: 6px 0 0;
+  color: var(--ink-950);
+  font-size: 18px;
+}
+
+.definition-evidence-sources,
+.challenge-source-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.definition-evidence-sources strong,
+.challenge-source-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  border: 1px solid #98d4bd;
+  border-radius: 999px;
+  background: #e2f5ed;
+  color: #17684f;
+  padding: 4px 9px;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.definition-evidence-support,
+.definition-evidence-limit {
+  border-radius: 9px;
+  padding: 11px 12px;
+}
+
+.definition-evidence-support {
+  background: #edf8f3;
+}
+
+.definition-evidence-limit {
+  background: var(--amber-100);
+}
+
+.definition-evidence-card h4 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 6px;
+  color: var(--ink-900);
+  font-size: 14px;
+}
+
+.definition-evidence-card p {
+  margin: 0;
+  color: var(--ink-600);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.definition-evidence-boundary {
+  margin: 0;
+  border-radius: 10px;
+  background: #17233b;
+  color: #dce6f7;
+  padding: 14px 16px;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.definition-evidence-boundary strong {
+  color: #fff;
 }
 
 .standard-section-heading > span {
@@ -447,6 +546,16 @@
   border-left: 3px solid #26986f;
 }
 
+.challenge-detail-evidence h4 {
+  color: #17684f;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.challenge-source-list {
+  margin-bottom: 9px;
+}
+
 .challenge-detail-example {
   border-left: 3px solid var(--blue-500);
 }
@@ -489,6 +598,7 @@
   }
 
   .definition-grid,
+  .definition-evidence-grid,
   .challenge-detail-grid {
     grid-template-columns: 1fr;
   }

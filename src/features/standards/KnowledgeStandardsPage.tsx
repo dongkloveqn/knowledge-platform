@@ -2,6 +2,7 @@ import { RotateCcw } from 'lucide-react';
 import { useState } from 'react';
 import { CaseJudgmentLab } from './CaseJudgmentLab';
 import { ChallengeAccordion } from './ChallengeAccordion';
+import { DefinitionEvidence } from './DefinitionEvidence';
 import { DefinitionLayers } from './DefinitionLayers';
 import { StandardHero } from './StandardHero';
 
@@ -13,6 +14,7 @@ export function KnowledgeStandardsPage() {
       <StandardHero />
       <CaseJudgmentLab resetKey={resetKey} />
       <DefinitionLayers />
+      <DefinitionEvidence />
       <ChallengeAccordion resetKey={resetKey} />
       <button
         className="standard-reset-button"

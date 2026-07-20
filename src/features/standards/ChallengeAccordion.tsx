@@ -51,13 +51,24 @@ export function ChallengeAccordion({ resetKey }: ChallengeAccordionProps) {
               </button>
 
               {isOpen && (
-                <div className="challenge-detail-grid" id={panelId}>
+                <section
+                  aria-label={`${item.question}依据详情`}
+                  className="challenge-detail-grid"
+                  id={panelId}
+                >
                   <section className="challenge-detail-position">
                     <h4>我们的当前判断</h4>
                     <p>{item.position}</p>
                   </section>
                   <section className="challenge-detail-evidence">
                     <h4>理论或标准依据</h4>
+                    <div className="challenge-source-list">
+                      {item.evidenceSources.map((source) => (
+                        <strong className="challenge-source-chip" key={source}>
+                          {source}
+                        </strong>
+                      ))}
+                    </div>
                     <p>{item.evidence}</p>
                   </section>
                   <section className="challenge-detail-example">
@@ -68,7 +79,7 @@ export function ChallengeAccordion({ resetKey }: ChallengeAccordionProps) {
                     <h4>尚待企业决定的边界</h4>
                     <p>{item.openBoundary}</p>
                   </section>
-                </div>
+                </section>
               )}
             </article>
           );
