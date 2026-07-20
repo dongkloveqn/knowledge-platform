@@ -1,5 +1,6 @@
 import { BookOpenCheck, CircleAlert, CircleCheckBig } from 'lucide-react';
 import { DefinitionEvidenceLibrary } from './DefinitionEvidenceLibrary';
+import { EnterpriseDecisionBoundary } from './EnterpriseDecisionBoundary';
 import { definitionEvidenceGroups } from './knowledgeStandardData';
 
 export function DefinitionEvidence() {
@@ -10,11 +11,13 @@ export function DefinitionEvidence() {
     >
       <header className="standard-section-heading">
         <span>
-          <BookOpenCheck size={15} /> 定义证据链
+          <BookOpenCheck size={15} /> 04 · 论证定义
         </span>
-        <h2 id="definition-evidence-title">定义依据与推导边界</h2>
+        <h2 id="definition-evidence-title">
+          这个定义从哪里来，推导到哪里为止？
+        </h2>
         <p>
-          这不是从单一标准复制出的定义，而是把知识管理原则、组织知识研究、语义技术规范和企业治理选择组合成可执行规范。
+          没有单一行业标准直接定义企业知识资产。这是基于外部可靠依据形成的企业综合定义，最终准入规则仍需企业自行制定并通过实际任务验证。
         </p>
       </header>
 
@@ -47,6 +50,8 @@ export function DefinitionEvidence() {
       </section>
 
       <DefinitionEvidenceLibrary />
+
+      <EnterpriseDecisionBoundary />
 
       <p className="definition-evidence-boundary">
         <strong>证据边界：</strong>

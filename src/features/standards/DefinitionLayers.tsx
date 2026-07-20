@@ -8,11 +8,13 @@ export function DefinitionLayers() {
     >
       <header className="standard-section-heading">
         <span>
-          <Layers3 size={15} /> 03 · 两层定义
+          <Layers3 size={15} /> 03 · 给出定义
         </span>
-        <h2 id="definition-layers-title">知识资产是什么，以及凭什么发布？</h2>
+        <h2 id="definition-layers-title">
+          知识资产是什么，以及凭什么正式发布？
+        </h2>
         <p>
-          先判断一项内容是否具有知识资产属性，再判断它是否已经满足正式治理准入条件。
+          带着前面案例可能产生的分歧，先判断一项内容是否具有知识资产属性，再判断它是否已经满足正式治理准入条件。
         </p>
       </header>
 

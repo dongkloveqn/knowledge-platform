@@ -6,7 +6,7 @@ export function ConsensusBoard() {
     <section aria-labelledby="consensus-title" className="consensus-board">
       <header className="standard-section-heading">
         <span>
-          <MessagesSquare size={15} /> 08 · 团队共识边界
+          <MessagesSquare size={15} /> 08 · 形成共识与下一步
         </span>
         <h2 id="consensus-title">这次讨论需要形成什么结果？</h2>
         <p>

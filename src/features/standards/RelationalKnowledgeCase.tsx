@@ -20,7 +20,7 @@ export function RelationalKnowledgeCase({
     <section aria-label="RB关系性案例" className="relational-case">
       <header className="standard-section-heading">
         <span>
-          <Network size={15} /> 06 · RB关系性案例
+          <Network size={15} /> 05 · 形成知识对象
         </span>
         <h2 id="relational-case-title">一句话如何成为可治理的知识资产？</h2>
         <p>

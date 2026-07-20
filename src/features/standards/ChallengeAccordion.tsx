@@ -17,11 +17,11 @@ export function ChallengeAccordion({ resetKey }: ChallengeAccordionProps) {
     <section className="challenge-accordion">
       <header className="standard-section-heading">
         <span>
-          <MessageSquareWarning size={15} /> 04 · 主动质疑
+          <MessageSquareWarning size={15} /> 06 · 反向检验
         </span>
-        <h2>为什么这个定义可能不成立？</h2>
+        <h2>为什么这个定义仍然可能不成立？</h2>
         <p>
-          不急着接受定义。逐个打开反对意见，看清哪些有外部依据，哪些仍需要企业自己做决策。
+          定义经过案例应用后仍需要接受反向检验。逐个打开反对意见，看清哪些已有外部依据，哪些仍需要企业作出选择。
         </p>
       </header>
 

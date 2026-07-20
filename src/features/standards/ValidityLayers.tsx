@@ -6,7 +6,7 @@ export function ValidityLayers() {
     <section aria-labelledby="validity-title" className="validity-layers">
       <header className="standard-section-heading">
         <span>
-          <FlaskConical size={15} /> 07 · 有效性评测
+          <FlaskConical size={15} /> 07 · 验证定义有效性
         </span>
         <h2 id="validity-title">如何证明定义清晰、正确并且可用？</h2>
         <p>

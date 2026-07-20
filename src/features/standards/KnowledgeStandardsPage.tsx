@@ -5,7 +5,6 @@ import { ChallengeAccordion } from './ChallengeAccordion';
 import { ConsensusBoard } from './ConsensusBoard';
 import { DefinitionEvidence } from './DefinitionEvidence';
 import { DefinitionLayers } from './DefinitionLayers';
-import { EvidenceMatrix } from './EvidenceMatrix';
 import { RelationalKnowledgeCase } from './RelationalKnowledgeCase';
 import { StandardHero } from './StandardHero';
 import { ValidityLayers } from './ValidityLayers';
@@ -19,9 +18,8 @@ export function KnowledgeStandardsPage() {
       <CaseJudgmentLab resetKey={resetKey} />
       <DefinitionLayers />
       <DefinitionEvidence />
-      <ChallengeAccordion resetKey={resetKey} />
-      <EvidenceMatrix />
       <RelationalKnowledgeCase resetKey={resetKey} />
+      <ChallengeAccordion resetKey={resetKey} />
       <ValidityLayers />
       <ConsensusBoard />
       <button

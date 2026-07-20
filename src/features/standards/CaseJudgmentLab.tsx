@@ -33,9 +33,11 @@ export function CaseJudgmentLab({ resetKey }: CaseJudgmentLabProps) {
         <span>
           <MessageCircleQuestion size={20} /> 02 · 先做判断
         </span>
-        <h2 id="judgment-lab-title">哪些内容已经是正式知识资产？</h2>
+        <h2 id="judgment-lab-title">
+          你认为，哪些内容有资格进入知识资产治理体系？
+        </h2>
         <p>
-          先按你的直觉完成分类，再查看平台建议。这里不是考试，而是用分歧暴露我们尚未说清楚的准入边界。
+          先按你的直觉完成分类，再查看平台建议。这里不是考试，而是先用判断差异暴露我们需要共同定义的准入边界。
         </p>
       </header>
 

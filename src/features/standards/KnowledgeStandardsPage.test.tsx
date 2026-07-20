@@ -22,6 +22,28 @@ describe('KnowledgeStandardsPage', () => {
     ).toBeInTheDocument();
   });
 
+  it('presents the workshop as an eight-chapter reasoning sequence', () => {
+    render(<KnowledgeStandardsPage />);
+
+    expect(
+      screen
+        .getAllByRole('heading', { level: 2 })
+        .map((heading) => heading.textContent),
+    ).toEqual([
+      '我们究竟在定义什么？',
+      '你认为，哪些内容有资格进入知识资产治理体系？',
+      '知识资产是什么，以及凭什么正式发布？',
+      '这个定义从哪里来，推导到哪里为止？',
+      '一句话如何成为可治理的知识资产？',
+      '为什么这个定义仍然可能不成立？',
+      '如何证明定义清晰、正确并且可用？',
+      '这次讨论需要形成什么结果？',
+    ]);
+    expect(screen.getByText(/02 · 先做判断/)).toBeInTheDocument();
+    expect(screen.getByText(/03 · 给出定义/)).toBeInTheDocument();
+    expect(screen.getByText(/04 · 论证定义/)).toBeInTheDocument();
+  });
+
   it('keeps the participant choice and reveals the platform recommendation', async () => {
     const user = userEvent.setup();
     render(<KnowledgeStandardsPage />);
@@ -73,7 +95,7 @@ describe('KnowledgeStandardsPage', () => {
     render(<KnowledgeStandardsPage />);
 
     const definitions = screen.getByRole('region', {
-      name: '知识资产是什么，以及凭什么发布？',
+      name: '知识资产是什么，以及凭什么正式发布？',
     });
     expect(
       within(definitions).getByText('知识资产是什么？'),
@@ -96,7 +118,7 @@ describe('KnowledgeStandardsPage', () => {
     render(<KnowledgeStandardsPage />);
 
     const evidence = screen.getByRole('region', {
-      name: '定义依据与推导边界',
+      name: '这个定义从哪里来，推导到哪里为止？',
     });
 
     expect(within(evidence).getByText('知识本质依据')).toBeInTheDocument();
@@ -235,21 +257,17 @@ describe('KnowledgeStandardsPage', () => {
     expect(trigger).toHaveAttribute('aria-expanded', 'false');
   });
 
-  it('distinguishes direct support, combined support, and enterprise decisions', () => {
+  it('keeps enterprise decisions inside the definition argument', () => {
     render(<KnowledgeStandardsPage />);
 
-    const matrix = screen.getByRole('region', {
-      name: '依据分层与正式引用',
+    const evidence = screen.getByRole('region', {
+      name: '这个定义从哪里来，推导到哪里为止？',
     });
-    expect(within(matrix).getByText('直接行业依据')).toBeInTheDocument();
-    expect(within(matrix).getByText('组合性依据')).toBeInTheDocument();
-    expect(within(matrix).getByText('企业必须自行规定')).toBeInTheDocument();
     expect(
-      within(matrix).getByRole('link', { name: 'ISO 30401' }),
-    ).toHaveAttribute(
-      'href',
-      'https://www.iso.org/standard/68683.html?browse=tc',
-    );
+      within(evidence).getByText('外部依据不能替企业决定什么？'),
+    ).toBeInTheDocument();
+    expect(within(evidence).getByText(/证据如何分级/)).toBeInTheDocument();
+    expect(screen.queryByText('依据分层与正式引用')).not.toBeInTheDocument();
   });
 
   it('builds the RB claim into a contextual knowledge unit and resets it', async () => {

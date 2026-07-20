@@ -30,7 +30,7 @@ export function StandardHero() {
 
       <section className="standard-opening" aria-labelledby="opening-title">
         <div className="standard-section-kicker">
-          <CircleHelp size={18} /> 先不要急着接受定义
+          <CircleHelp size={18} /> 01 · 问题边界
         </div>
         <h2 id="opening-title">我们究竟在定义什么？</h2>
         <div className="standard-opening-questions">
