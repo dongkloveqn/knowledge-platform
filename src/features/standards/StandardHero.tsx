@@ -1,4 +1,6 @@
 import { CircleHelp } from 'lucide-react';
+import type { PageId } from '../../types/navigation';
+import { StandardsTopicTabs } from './StandardsTopicTabs';
 
 const openingQuestions = [
   '被记录下来的内容就是知识吗？',
@@ -7,7 +9,46 @@ const openingQuestions = [
   '正确但没有使用价值的内容，值得长期治理吗？',
 ];
 
-export function StandardHero() {
+const reviewPhases = [
+  {
+    phase: '阶段一',
+    title: '提出问题',
+    topics: [
+      ['01', '问题边界', '#opening-title'],
+      ['02', '直觉判断', '#judgment-lab-title'],
+    ],
+  },
+  {
+    phase: '阶段二',
+    title: '建立定义',
+    topics: [
+      ['03', '工作定义', '#definition-layers-title'],
+      ['04', '定义依据', '#definition-evidence-title'],
+    ],
+  },
+  {
+    phase: '阶段三',
+    title: '应用与挑战',
+    topics: [
+      ['05', '对象化案例', '#relational-case-title'],
+      ['06', '反向检验', '#challenge-title'],
+    ],
+  },
+  {
+    phase: '阶段四',
+    title: '验证与共识',
+    topics: [
+      ['07', '双层评测', '#validity-title'],
+      ['08', '初步共识', '#consensus-title'],
+    ],
+  },
+] as const;
+
+type StandardHeroProps = {
+  onNavigate: (page: PageId) => void;
+};
+
+export function StandardHero({ onNavigate }: StandardHeroProps) {
   return (
     <>
       <header className="standard-page-heading">
@@ -21,14 +62,40 @@ export function StandardHero() {
         <span className="standard-version">规范草案 v0.1</span>
       </header>
 
-      <nav className="standard-topic-tabs" aria-label="知识资产标准主题">
-        <span className="active">定义与论证</span>
-        <span>
-          粒度与分类准入 <em>下一阶段</em>
-        </span>
+      <StandardsTopicTabs activePage="standards" onNavigate={onNavigate} />
+
+      <nav className="standard-phase-map" aria-label="知识资产标准评审路径">
+        <ol>
+          {reviewPhases.map((phase) => (
+            <li
+              aria-label={`${phase.phase}：${phase.title}`}
+              className="standard-phase-card"
+              key={phase.phase}
+            >
+              <small>{phase.phase}</small>
+              <strong className="standard-phase-title">{phase.title}</strong>
+              <ul className="standard-phase-topics">
+                {phase.topics.map(([number, label, href]) => (
+                  <li key={number}>
+                    <a href={href}>
+                      <span className="standard-phase-topic-number">
+                        {number}
+                      </span>
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ol>
       </nav>
 
-      <section className="standard-opening" aria-labelledby="opening-title">
+      <section
+        className="standard-opening"
+        aria-labelledby="opening-title"
+        id="standard-opening"
+      >
         <div className="standard-section-kicker">
           <CircleHelp size={18} /> 01 · 问题边界
         </div>

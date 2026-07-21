@@ -6,4 +6,6 @@ export type PageId =
   | 'relations'
   | 'freshness'
   | 'consumption'
-  | 'standards';
+  | 'standards'
+  | 'standards-admission'
+  | 'knowledge-next';

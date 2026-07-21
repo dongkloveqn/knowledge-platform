@@ -1,5 +1,6 @@
 import { RotateCcw } from 'lucide-react';
 import { useState } from 'react';
+import type { PageId } from '../../types/navigation';
 import { CaseJudgmentLab } from './CaseJudgmentLab';
 import { ChallengeAccordion } from './ChallengeAccordion';
 import { ConsensusBoard } from './ConsensusBoard';
@@ -9,12 +10,18 @@ import { RelationalKnowledgeCase } from './RelationalKnowledgeCase';
 import { StandardHero } from './StandardHero';
 import { ValidityLayers } from './ValidityLayers';
 
-export function KnowledgeStandardsPage() {
+type KnowledgeStandardsPageProps = {
+  onNavigate?: (page: PageId) => void;
+};
+
+export function KnowledgeStandardsPage({
+  onNavigate = () => undefined,
+}: KnowledgeStandardsPageProps) {
   const [resetKey, setResetKey] = useState(0);
 
   return (
     <div className="knowledge-standards-page">
-      <StandardHero />
+      <StandardHero onNavigate={onNavigate} />
       <CaseJudgmentLab resetKey={resetKey} />
       <DefinitionLayers />
       <DefinitionEvidence />

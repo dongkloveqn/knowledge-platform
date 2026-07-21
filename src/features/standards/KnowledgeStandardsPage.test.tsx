@@ -2,10 +2,10 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { KnowledgeStandardsPage } from './KnowledgeStandardsPage';
-import { definitionSourceGroups } from './knowledgeStandardData';
+import { definitionSourceGroups, judgmentCases } from './knowledgeStandardData';
 
 describe('KnowledgeStandardsPage', () => {
-  it('introduces the definition topic and marks granularity as the next stage', () => {
+  it('introduces the definition topic and links to granularity admission', () => {
     render(<KnowledgeStandardsPage />);
 
     expect(
@@ -15,11 +15,21 @@ describe('KnowledgeStandardsPage', () => {
       }),
     ).toBeInTheDocument();
     expect(screen.getByText('定义与论证')).toBeInTheDocument();
-    expect(screen.getByText('粒度与分类准入')).toBeInTheDocument();
-    expect(screen.getByText('下一阶段')).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: '粒度与分类准入' }),
+    ).toBeInTheDocument();
     expect(
       screen.getByText('被记录下来的内容就是知识吗？'),
     ).toBeInTheDocument();
+
+    const reviewPath = screen.getByRole('navigation', {
+      name: '知识资产标准评审路径',
+    });
+    expect(within(reviewPath).getAllByRole('link')).toHaveLength(8);
+    expect(within(reviewPath).getByText('提出问题')).toBeInTheDocument();
+    expect(within(reviewPath).getByText('建立定义')).toBeInTheDocument();
+    expect(within(reviewPath).getByText('应用与挑战')).toBeInTheDocument();
+    expect(within(reviewPath).getByText('验证与共识')).toBeInTheDocument();
   });
 
   it('presents the workshop as an eight-chapter reasoning sequence', () => {
@@ -36,8 +46,8 @@ describe('KnowledgeStandardsPage', () => {
       '这个定义从哪里来，推导到哪里为止？',
       '一句话如何成为可治理的知识资产？',
       '为什么这个定义仍然可能不成立？',
-      '如何证明定义清晰、正确并且可用？',
-      '这次讨论需要形成什么结果？',
+      '如何证明定义有效，也证明资产可用？',
+      '这次讨论需要形成哪些初步共识？',
     ]);
     expect(screen.getByText(/02 · 先做判断/)).toBeInTheDocument();
     expect(screen.getByText(/03 · 给出定义/)).toBeInTheDocument();
@@ -68,6 +78,48 @@ describe('KnowledgeStandardsPage', () => {
     expect(
       within(card).getByText(/缺少所属模型、岗位、时间/),
     ).toBeInTheDocument();
+  });
+
+  it('uses a data-platform experience to expose the candidate-knowledge boundary', async () => {
+    const user = userEvent.setup();
+    render(<KnowledgeStandardsPage />);
+
+    const card = screen.getByRole('article', {
+      name: '资深值班工程师总结的故障处置顺序',
+    });
+    expect(within(card).getByText(/关联最近发布变更/)).toBeInTheDocument();
+    expect(within(card).getByText(/回滚、重跑或降级/)).toBeInTheDocument();
+    await user.click(within(card).getByRole('button', { name: '候选知识' }));
+    await user.click(
+      within(card).getByRole('button', { name: '查看平台判断' }),
+    );
+    expect(within(card).getByText('平台建议：候选知识')).toBeInTheDocument();
+  });
+
+  it('uses an underspecified change message as the eighth information-insufficient case', async () => {
+    const user = userEvent.setup();
+    render(<KnowledgeStandardsPage />);
+
+    expect(judgmentCases).toHaveLength(8);
+    expect(judgmentCases[7]).toMatchObject({
+      id: 'underspecified-change',
+      recommendation: '信息不足',
+    });
+    const card = screen.getByRole('article', {
+      name: '“区域绩效分有调整，大家注意一下”',
+    });
+    expect(
+      within(card).getByText(/没有给出调整项、旧值与新值/),
+    ).toBeInTheDocument();
+    await user.click(within(card).getByRole('button', { name: '候选知识' }));
+    await user.click(
+      within(card).getByRole('button', { name: '查看平台判断' }),
+    );
+    expect(within(card).getByText('平台建议：信息不足')).toBeInTheDocument();
+    expect(
+      within(card).getByText(/没有形成可检验的业务主张/),
+    ).toBeInTheDocument();
+    expect(within(card).getByText('你的选择：候选知识')).toBeInTheDocument();
   });
 
   it('resets all workshop choices', async () => {
@@ -111,6 +163,18 @@ describe('KnowledgeStandardsPage', () => {
     ).toBeInTheDocument();
     expect(
       within(definitions).getByText(/知识可能客观存在，但只有满足治理准入条件/),
+    ).toBeInTheDocument();
+    const funnel = within(definitions).getByRole('region', {
+      name: '内容如何进入正式资产，消费资格如何独立判断？',
+    });
+    for (const stage of ['来源材料', '候选知识', '正式知识资产']) {
+      expect(within(funnel).getByText(stage)).toBeInTheDocument();
+    }
+    expect(
+      within(funnel).getByText('消费资格 · 不是更高的资产等级'),
+    ).toBeInTheDocument();
+    expect(
+      within(funnel).getByText(/允许建议也不等于允许自动执行/),
     ).toBeInTheDocument();
   });
 
@@ -216,7 +280,7 @@ describe('KnowledgeStandardsPage', () => {
     render(<KnowledgeStandardsPage />);
 
     const trigger = screen.getByRole('button', {
-      name: '没有Owner，知识就不存在了吗？',
+      name: /没有Owner，知识就不存在了吗？/,
     });
     expect(trigger).toHaveAttribute('aria-expanded', 'false');
 
@@ -227,6 +291,8 @@ describe('KnowledgeStandardsPage', () => {
     expect(screen.getByText('理论或标准依据')).toBeInTheDocument();
     expect(screen.getByText('RB具体案例')).toBeInTheDocument();
     expect(screen.getByText('尚待企业决定的边界')).toBeInTheDocument();
+    expect(screen.getAllByText('原则已有依据').length).toBeGreaterThan(0);
+    expect(screen.getByText('本题结论')).toBeInTheDocument();
     expect(
       screen.getByText(/知识可能存在，但没有责任主体时/),
     ).toBeInTheDocument();
@@ -234,6 +300,7 @@ describe('KnowledgeStandardsPage', () => {
     const detail = screen.getByRole('region', {
       name: '没有Owner，知识就不存在了吗？依据详情',
     });
+    expect(within(detail).getByText('原则已有依据')).toBeInTheDocument();
     expect(within(detail).getByText('ISO 30401')).toHaveClass(
       'challenge-source-chip',
     );
@@ -247,7 +314,7 @@ describe('KnowledgeStandardsPage', () => {
     render(<KnowledgeStandardsPage />);
 
     const trigger = screen.getByRole('button', {
-      name: '没有Owner，知识就不存在了吗？',
+      name: /没有Owner，知识就不存在了吗？/,
     });
     await user.click(trigger);
     expect(trigger).toHaveAttribute('aria-expanded', 'true');
@@ -291,10 +358,40 @@ describe('KnowledgeStandardsPage', () => {
     ).not.toBeInTheDocument();
   });
 
-  it('shows five independent validity layers and their proof boundaries', () => {
+  it('separates definition evaluation from five-layer asset evaluation', () => {
     render(<KnowledgeStandardsPage />);
 
-    const list = screen.getByRole('list', { name: '知识资产五层有效性' });
+    const definitionEvaluation = screen.getByRole('region', {
+      name: '用正例、反例和边界例检验定义',
+    });
+    for (const caseType of [
+      '正例 · 业务规则',
+      '正例 · 实践经验',
+      '反例 · 孤立数据',
+      '反例 · 原始材料',
+      '边界例 · 价值不足',
+      '边界例 · 组织属性不足',
+    ]) {
+      expect(
+        within(definitionEvaluation).getByText(caseType),
+      ).toBeInTheDocument();
+    }
+    expect(
+      within(definitionEvaluation).getByText('跨角色分类一致率'),
+    ).toBeInTheDocument();
+    expect(
+      within(definitionEvaluation).getByText('非知识内容误识别率'),
+    ).toBeInTheDocument();
+    expect(
+      within(definitionEvaluation).getByText(/不满足核心定义/),
+    ).toBeInTheDocument();
+
+    const assetEvaluation = screen.getByRole('region', {
+      name: '用五层评测检验单条知识资产',
+    });
+    const list = within(assetEvaluation).getByRole('list', {
+      name: '知识资产五层有效性',
+    });
     expect(within(list).getAllByRole('listitem')).toHaveLength(5);
     expect(within(list).getByText('结构合规')).toBeInTheDocument();
     expect(within(list).getByText('语义清晰')).toBeInTheDocument();
@@ -307,7 +404,10 @@ describe('KnowledgeStandardsPage', () => {
   it('separates current consensus from the next granularity topic', () => {
     render(<KnowledgeStandardsPage />);
 
-    expect(screen.getByText('建议本轮形成共识')).toBeInTheDocument();
+    expect(screen.getByText('本次初步共识 v0.1')).toBeInTheDocument();
+    expect(screen.getByText('待团队确认')).toBeInTheDocument();
+    expect(screen.getByText(/不是行业最终标准/)).toBeInTheDocument();
+    expect(screen.getByText('建议确认的初步共识')).toBeInTheDocument();
     expect(screen.getByText('明确留到下一阶段')).toBeInTheDocument();
     expect(screen.getByText('知识资产的最小合理粒度')).toBeInTheDocument();
     expect(

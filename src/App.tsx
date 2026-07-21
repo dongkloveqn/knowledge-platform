@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { AppShell } from './components/AppShell';
+import { KnowledgeAdmissionPage } from './features/admission/KnowledgeAdmissionPage';
 import { AssetsPage } from './features/assets/AssetsPage';
 import { ConsumptionPage } from './features/consumption/ConsumptionPage';
 import { FreshnessPage } from './features/freshness/FreshnessPage';
+import { KnowledgeNextPage } from './features/knowledge-next/KnowledgeNextPage';
 import { LifecyclePage } from './features/lifecycle/LifecyclePage';
 import { OverviewPage } from './features/overview/OverviewPage';
 import { RelationsPage } from './features/relations/RelationsPage';
@@ -24,7 +26,13 @@ function PageContent({
   if (page === 'relations') return <RelationsPage />;
   if (page === 'freshness') return <FreshnessPage />;
   if (page === 'consumption') return <ConsumptionPage />;
-  if (page === 'standards') return <KnowledgeStandardsPage />;
+  if (page === 'standards') {
+    return <KnowledgeStandardsPage onNavigate={onNavigate} />;
+  }
+  if (page === 'standards-admission') {
+    return <KnowledgeAdmissionPage onNavigate={onNavigate} />;
+  }
+  if (page === 'knowledge-next') return <KnowledgeNextPage />;
   return <OverviewPage onNavigate={onNavigate} />;
 }
 

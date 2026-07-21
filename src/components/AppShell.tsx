@@ -1,6 +1,7 @@
 import {
   Activity,
   Boxes,
+  BrainCircuit,
   ChevronDown,
   CircleHelp,
   DatabaseZap,
@@ -33,6 +34,12 @@ const governanceNavItems: {
   label: string;
   icon: typeof Boxes;
 }[] = [{ id: 'standards', label: '知识资产标准', icon: Scale }];
+
+const evolutionNavItems: {
+  id: PageId;
+  label: string;
+  icon: typeof Boxes;
+}[] = [{ id: 'knowledge-next', label: '知识的下一步', icon: BrainCircuit }];
 
 type AppShellProps = {
   activePage: PageId;
@@ -90,6 +97,27 @@ export function AppShell({ activePage, onNavigate, children }: AppShellProps) {
             治理方法
           </span>
           {governanceNavItems.map((item) => {
+            const Icon = item.icon;
+            const isActive =
+              activePage === item.id ||
+              (item.id === 'standards' && activePage === 'standards-admission');
+            return (
+              <button
+                aria-current={isActive ? 'page' : undefined}
+                className={isActive ? 'nav-item active' : 'nav-item'}
+                key={item.id}
+                onClick={() => onNavigate(item.id)}
+                type="button"
+              >
+                <Icon size={18} strokeWidth={1.8} />
+                <span>{item.label}</span>
+              </button>
+            );
+          })}
+          <span className="nav-section-label knowledge-next-nav-label">
+            认知演进
+          </span>
+          {evolutionNavItems.map((item) => {
             const Icon = item.icon;
             return (
               <button
