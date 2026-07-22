@@ -9,6 +9,381 @@ export type ExperienceStage = {
   gate: string;
 };
 
+export type SemanticTeachingStatus =
+  | 'W3C Recommendation'
+  | 'W3C Member Submission'
+  | 'OMG Specification + W3C Member Submission';
+
+export type SemanticTeachingStandard = {
+  id: string;
+  abbreviation: string;
+  fullName: string;
+  status: SemanticTeachingStatus;
+  format: string;
+  positioning: string;
+  plainExplanation: string;
+  exampleGoal: string;
+  code: string;
+  syntaxNotes: string[];
+  codeOutcome: string;
+  artifact: string;
+  platformUse: string;
+  boundary: string;
+  orderMapping: string;
+  sourceUrl: string;
+  sourceLabel?: string;
+  secondaryExample?: {
+    label: string;
+    format: string;
+    code: string;
+  };
+  companionSource?: {
+    label: string;
+    url: string;
+  };
+};
+
+export const semanticDesignAdvantages = [
+  {
+    title: '职责分离',
+    body: '事实、概念、术语、规则、流程与服务、权限、查询和目标各有边界，可分别检验。',
+  },
+  {
+    title: '组合复用',
+    body: '同一订单概念、术语和规则可被不同任务按需引用，不必复制进每个 Prompt。',
+  },
+  {
+    title: '可信追溯',
+    body: '判断可以回到来源、语义定义、规则版本、授权策略与评估记录。',
+  },
+  {
+    title: '可执行、可评估',
+    body: '把“知道什么”连接到受控行动，并用成功标准和业务反馈检验实际效果。',
+  },
+] as const;
+
+export const semanticPowerLoop = [
+  {
+    label: '来源',
+    body: '流程文档、代码、数据、非结构化材料与专家经验，说明业务事理从哪里来。',
+  },
+  {
+    label: '语义契约',
+    body: '7 类规范按需定义对象、术语、逻辑、流程服务、权限与查询，+1 对齐任务和评估。',
+  },
+  {
+    label: 'AI 认知与行动',
+    body: 'AI 在契约边界内形成可理解、推理与受控行动的能力：理解事实、推理事理、规划下一步，再调用真实系统。',
+  },
+  {
+    label: '反馈',
+    body: '质量检查、人工复核与业务效果形成评估结果回流，用来增强、收窄或撤销契约。',
+  },
+] as const;
+
+export const semanticTeachingStandards: SemanticTeachingStandard[] = [
+  {
+    id: 'rdf',
+    abbreviation: 'RDF',
+    fullName: 'Resource Description Framework',
+    status: 'W3C Recommendation',
+    format: 'Turtle',
+    positioning: '用三元组描述业务对象、属性和关系。',
+    plainExplanation:
+      '先给对象稳定标识，再把“谁—有什么关系—指向谁”写成机器可连接的图。',
+    exampleGoal: '记录“订单 1001 由客户 A 创建，当前状态是已支付”。',
+    code: `@prefix ex: <https://example.com/order/> .
+
+ex:Order1001 a ex:Order ;
+  ex:placedBy ex:CustomerA ;
+  ex:status "PAID" .`,
+    syntaxNotes: [
+      '`@prefix ex:` 给一段长网址起短名；后面的 `ex:` 都代表这段网址。',
+      '`Order1001` 就是“订单 1001”，`CustomerA` 就是“客户 A”，英文名只用来生成稳定标识。',
+      '`a ex:Order` 等于“Order1001 是一个 Order（订单）”。这里的 `a` 是 RDF 对 `rdf:type` 的简写。',
+      '`placedBy` 等于“由谁下单”，因此第二行表示订单 1001 由客户 A 创建。',
+      '`status "PAID"` 表示状态字段的文字值是 PAID（已支付）；引号表示它是字符串。',
+      '分号 `;` 表示后面继续描述同一个主语 Order1001，句点 `.` 表示这组描述结束。',
+    ],
+    codeOutcome: '形成 3 条三元组：订单类型、下单客户、订单状态。',
+    artifact: '可保存到 RDF 图中的订单事实三元组',
+    platformUse: '统一标识订单、客户和状态，并支持它们与规则、证据继续关联。',
+    boundary: 'RDF 可表达不等于事实已验证；真实性、时效与来源仍须审核。',
+    orderMapping: '把订单、客户和状态连成机器可以继续查询的关系。',
+    sourceUrl: 'https://www.w3.org/TR/rdf11-concepts/',
+  },
+  {
+    id: 'owl',
+    abbreviation: 'OWL',
+    fullName: 'Web Ontology Language',
+    status: 'W3C Recommendation',
+    format: 'Turtle',
+    positioning: '描述类、属性、层级和可推理的逻辑公理。',
+    plainExplanation:
+      '在关系图上补充“它是什么、属于哪类、受什么逻辑约束”，让机器分类和推断。',
+    exampleGoal: '定义“订单”和“优先订单”的类型关系，并声明订单有状态属性。',
+    code: `@prefix ex: <https://example.com/order/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:Order a owl:Class .
+ex:PriorityOrder a owl:Class ;
+  rdfs:subClassOf ex:Order .
+ex:status a owl:DatatypeProperty .`,
+    syntaxNotes: [
+      '`owl:Class` 表示“这是一个可以给业务对象分类的概念”。',
+      '`Order` 是订单类；真实的 Order1001 可以声明为这个类的实例。',
+      '`PriorityOrder` 是优先订单类，英文可直接理解为 Priority（优先）+ Order（订单）。',
+      '`rdfs:subClassOf ex:Order` 表示每个优先订单也都是订单，机器可据此做分类推理。',
+      '`status a owl:DatatypeProperty` 表示 status 是连接对象与字符串等字面值的属性。',
+      '这段代码只声明类型关系；“状态必填”之类的数据校验通常还要使用 SHACL 或应用规则。',
+    ],
+    codeOutcome: '机器获得一个最小订单本体：订单类、优先订单子类和状态属性。',
+    artifact: '订单类、子类和属性组成的本体片段',
+    platformUse: '支撑概念分类、语义一致性检查和受控推理。',
+    boundary:
+      'OWL 公理不替代数据完整性校验；必填字段通常另用 SHACL 或应用规则。',
+    orderMapping: '机器知道“优先订单一定也是订单”，但反过来不一定成立。',
+    sourceUrl: 'https://www.w3.org/TR/owl2-overview/',
+  },
+  {
+    id: 'skos',
+    abbreviation: 'SKOS',
+    fullName: 'Simple Knowledge Organization System',
+    status: 'W3C Recommendation',
+    format: 'Turtle',
+    positioning: '组织术语、分类、别名和上下位概念。',
+    plainExplanation:
+      '把不同团队的叫法对齐到同一个概念，并保留首选名、别名和概念层级。',
+    exampleGoal: '把“已支付”和“付款完成”对齐为同一个订单状态概念。',
+    code: `@prefix ex: <https://example.com/order/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+ex:OrderStatus a skos:Concept ;
+  skos:prefLabel "订单状态"@zh .
+ex:PaidStatus a skos:Concept ;
+  skos:prefLabel "已支付"@zh ;
+  skos:altLabel "付款完成"@zh ;
+  skos:broader ex:OrderStatus .`,
+    syntaxNotes: [
+      '`skos:Concept` 表示“术语体系中的概念”，不是某一笔真实订单。',
+      '`OrderStatus` 是“订单状态”概念，`PaidStatus` 是“已支付状态”概念。',
+      '`prefLabel` 是平台推荐展示的标准名称；同一语言通常只保留一个首选名。',
+      '`altLabel` 保存别名，所以搜索“付款完成”也能找到“已支付”。',
+      '`broader` 表示更宽泛的上位概念：已支付属于订单状态的一种。',
+      '`@zh` 是中文语言标签，后续还可以增加 `@en` 英文名称。',
+    ],
+    codeOutcome: '“已支付”和“付款完成”被映射到同一概念，并归入“订单状态”。',
+    artifact: '订单状态术语表、标准名、别名与上下位关系',
+    platformUse: '支撑术语检索、同义词召回和跨团队口径对齐。',
+    boundary:
+      'SKOS 组织概念，不负责证明业务规则正确，也不等同于 OWL 逻辑公理。',
+    orderMapping: '解决运营、客服和系统字段对同一状态叫法不同的问题。',
+    sourceUrl: 'https://www.w3.org/TR/skos-reference/',
+  },
+  {
+    id: 'swrl',
+    abbreviation: 'SWRL',
+    fullName: 'Semantic Web Rule Language',
+    status: 'W3C Member Submission',
+    format: 'SWRL presentation syntax',
+    positioning: '用“条件成立则推出结论”表达跨概念推理规则。',
+    plainExplanation:
+      '把专家判断写成可检查的条件与结论，但推理结果仍只是需要验证的判断。',
+    exampleGoal: '当某个订单已经支付时，把它推导为“待发货候选”。',
+    code: `Order(?order) ^
+hasStatus(?order, "PAID")
+-> ReadyToShip(?order)`,
+    syntaxNotes: [
+      '`?order` 是变量，可以先理解为“任意一笔待检查的订单”。',
+      '`Order(?order)` 要求这个对象属于订单类。',
+      '`hasStatus(?order, "PAID")` 要求这笔订单的状态是 PAID（已支付）。',
+      '`^` 表示“并且”，即左侧两个条件必须同时成立。',
+      '`->` 左边是条件，右边是推导结果；可直接读成“如果……那么……”。',
+      '`ReadyToShip` 是“待发货候选”分类，不代表系统已经创建物流单。',
+      '为便于阅读，示例省略了完整命名空间；实际规则要把 Order、hasStatus 等短名绑定到本体 IRI。',
+    ],
+    codeOutcome: '推理器可为已支付订单增加 ReadyToShip 候选分类。',
+    artifact: '可执行检查的订单待发货推理规则',
+    platformUse: '从图谱事实推导复核候选、风险标签或解释线索。',
+    boundary:
+      'SWRL 是 W3C Member Submission；规则命中不等于业务结论成立或动作获批。',
+    orderMapping: '只生成待发货候选；库存、风控和地址校验仍需继续检查。',
+    sourceUrl: 'https://www.w3.org/submissions/SWRL/',
+  },
+  {
+    id: 'owl-s',
+    abbreviation: 'BPMN 2.0 + OWL-S',
+    fullName:
+      'Business Process Model and Notation + Semantic Markup for Web Services',
+    status: 'OMG Specification + W3C Member Submission',
+    format: 'BPMN 2.0 XML + Turtle（OWL-S 1.1 词汇）',
+    positioning:
+      '用 BPMN 2.0 表达业务流程，用 OWL-S 描述机器可理解的服务语义。',
+    plainExplanation:
+      '业务人员通过 BPMN 图形表示看懂角色、步骤与流转，系统通过 BPMN XML 交换模型；OWL-S 再说明本例服务过程需要什么输入。',
+    exampleGoal:
+      '把“已支付订单进入创建物流单”画成可读流程，并描述创建物流单服务需要订单输入。',
+    code: `<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions
+  xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+  targetNamespace="https://example.com/order/process">
+  <bpmn:process id="OrderShipping" isExecutable="false">
+    <bpmn:startEvent id="Paid" name="订单已支付" />
+    <bpmn:task id="CheckStock" name="检查库存" />
+    <bpmn:task id="CreateShipment" name="创建物流单" />
+    <bpmn:endEvent id="Done" name="物流单已创建" />
+    <bpmn:sequenceFlow id="flow1" sourceRef="Paid" targetRef="CheckStock" />
+    <bpmn:sequenceFlow id="flow2" sourceRef="CheckStock" targetRef="CreateShipment" />
+    <bpmn:sequenceFlow id="flow3" sourceRef="CreateShipment" targetRef="Done" />
+  </bpmn:process>
+</bpmn:definitions>`,
+    secondaryExample: {
+      label: 'OWL-S 1.1 机器服务语义示例',
+      format: 'Turtle',
+      code: `@prefix ex: <https://example.com/order/> .
+@prefix service: <http://www.daml.org/services/owl-s/1.1/Service.owl#> .
+@prefix process: <http://www.daml.org/services/owl-s/1.1/Process.owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:CreateShipmentService a service:Service ;
+  service:describedBy ex:CreateShipmentProcess .
+ex:CreateShipmentProcess a process:AtomicProcess ;
+  process:hasInput ex:OrderInput .
+ex:OrderInput a process:Input ;
+  process:parameterType
+    "https://example.com/order/Order"^^xsd:anyURI .`,
+    },
+    syntaxNotes: [
+      '`BPMN 2.0 XML` 是 BPMN 流程图的标准机器交换形式；建模工具看到这些元素后，可以还原业务人员熟悉的流程图。',
+      '`bpmn:process` 定义“订单发货”流程；`isExecutable="false"` 明确这只是用于对齐含义的描述模型，不声明可以直接运行。',
+      '`startEvent` 是起点“订单已支付”，两个 `task` 是“检查库存”和“创建物流单”，`endEvent` 是结束状态。',
+      '`sequenceFlow` 用 `sourceRef` 和 `targetRef` 把节点按“已支付 → 检查库存 → 创建物流单 → 完成”的顺序连接起来。',
+      'BPMN 流程图负责让业务与技术对齐角色、步骤和流转，不代表页面或模型本身正在调度任务。',
+      '`CreateShipmentService` 就是“创建物流单服务”，`Service` 声明它是一项服务。',
+      '`describedBy` 表示这项服务由哪个过程模型说明。',
+      '`CreateShipmentProcess` 是创建物流单过程；`AtomicProcess` 表示请求方视角下的一步过程，但完整调用仍需 Grounding。',
+      '`hasInput` 表示过程需要输入，输入参数在这里命名为 `OrderInput`。',
+      '`parameterType` 再说明这个输入值必须属于 Order（订单）类型。',
+      '`^^xsd:anyURI` 表示前面的字符串按 URI 类型解释，而不是普通文字。',
+      '完整 OWL-S 服务通常由 Profile（用于发布与发现）、Process（描述过程）和 Grounding（绑定协议、消息与端点）协作；本例只教学 Process 输入，省略 Profile、Grounding、输出、前提和效果，因此不能发现或直接调用 API。',
+    ],
+    codeOutcome:
+      '同一段业务意图得到两种互补表达：BPMN XML 保存可还原为流程图的结构，OWL-S Process 片段表达“创建物流单服务需要订单输入”；本例不具备服务发现或调用条件。',
+    artifact: '订单发货 BPMN 流程与创建物流单服务的 OWL-S 语义描述',
+    platformUse:
+      '用 BPMN 对齐业务流程；当前 OWL-S Process 片段只帮助理解候选服务的订单输入语义，若要发现与调用还需补 Profile 和 Grounding。',
+    boundary:
+      'BPMN 2.0 是 OMG 规范且支持描述可执行流程，但本例 isExecutable=false；OWL-S 是 W3C Member Submission，且本例没有 Grounding。两段示例都不代表接口可用、授权通过或调用成功。',
+    orderMapping:
+      '让人看懂订单如何进入物流步骤，让机器理解候选服务；真实流程引擎和 API 仍需单独实现。',
+    sourceUrl: 'https://www.w3.org/submissions/OWL-S/',
+    sourceLabel: 'W3C OWL-S 1.1 Member Submission',
+    companionSource: {
+      label: 'OMG BPMN 2.0.2',
+      url: 'https://www.omg.org/spec/BPMN/2.0.2/',
+    },
+  },
+  {
+    id: 'odrl',
+    abbreviation: 'ODRL',
+    fullName: 'Open Digital Rights Language',
+    status: 'W3C Recommendation',
+    format: 'JSON-LD',
+    positioning: '表达许可、禁止、义务以及策略约束。',
+    plainExplanation:
+      '说明谁可以对哪项资产做什么；真正鉴权和拦截仍要由运行系统完成。',
+    exampleGoal: '表达“运营团队可以使用订单报表”这条策略。',
+    code: `{
+  "@context": "http://www.w3.org/ns/odrl.jsonld",
+  "@type": "Set",
+  "uid": "https://example.com/order/policy/order-report-use",
+  "permission": [{
+    "assignee": "https://example.com/order/team/operations",
+    "action": "use",
+    "target": "https://example.com/order/asset/order-report"
+  }]
+}`,
+    syntaxNotes: [
+      '`@context` 引入 ODRL 的官方 JSON-LD 词汇，让后面的短字段有统一含义。',
+      '`@type: Set` 表示一组由发布方单向声明的策略。',
+      '`uid` 是这条策略自己的唯一地址，ODRL Policy 必须有一个 uid。',
+      '`permission` 表示下面描述的是“允许”，不是禁止或义务。',
+      '`assignee` 是被授权方，这里是 operations（运营）团队。',
+      '`action: use` 是 ODRL 的通用“使用”动作；更细的读取、导出可由企业 Profile 扩展。',
+      '`target` 是权限作用的目标资产，这里是 order-report（订单报表）。',
+      '策略需要交给企业鉴权与策略执行系统落实。',
+    ],
+    codeOutcome: '形成“运营团队可使用订单报表”的机器可读策略。',
+    artifact: '订单报表的可机读使用策略',
+    platformUse: '把资产、角色、允许动作和限制条件交给策略服务解释。',
+    boundary: 'ODRL 只表达策略，不负责运行时鉴权与拦截。',
+    orderMapping: '限制谁可以消费订单资产，不直接创建真实系统权限。',
+    sourceUrl: 'https://www.w3.org/TR/odrl-model/',
+  },
+  {
+    id: 'sparql',
+    abbreviation: 'SPARQL',
+    fullName: 'SPARQL Protocol and RDF Query Language',
+    status: 'W3C Recommendation',
+    format: 'SPARQL 查询',
+    positioning: '查询、组合或更新 RDF 图中的语义数据。',
+    plainExplanation:
+      '像查询数据库一样沿图关系取回或维护语义数据，但不会替你执行真实业务操作。',
+    exampleGoal: '从 RDF 图中找出所有状态为 PAID（已支付）的订单。',
+    code: `PREFIX ex: <https://example.com/order/>
+
+SELECT ?order ?status
+WHERE {
+  ?order a ex:Order ;
+    ex:status ?status .
+  FILTER (?status = "PAID")
+}`,
+    syntaxNotes: [
+      '`PREFIX` 与 Turtle 一样给长网址起短名，避免查询里反复写完整 URI。',
+      '`SELECT ?order ?status` 指定结果表要返回“订单”和“状态”两列。',
+      '`WHERE` 里面写要在 RDF 图中匹配的关系模式。',
+      '`?order a ex:Order` 表示只匹配类型为 Order 的对象；问号开头的是待查变量。',
+      '`ex:status ?status` 读取每笔订单的状态，分号表示两条关系共用同一个订单主语。',
+      '`FILTER` 再把结果限制为状态等于 PAID 的订单。',
+    ],
+    codeOutcome: '返回一张两列表格，例如 Order1001 | PAID。',
+    artifact: '查询已支付订单的 SPARQL 语句',
+    platformUse: '按任务检索所需语义上下文，为解释和复核提供可追溯输入。',
+    boundary: 'SPARQL 查询或更新语义图数据，不等于真实业务动作已经执行。',
+    orderMapping: '为 AI 或业务应用取回下一步需要检查的订单集合。',
+    sourceUrl: 'https://www.w3.org/TR/sparql11-overview/',
+  },
+];
+
+export const semanticGoalContract = {
+  title: '+1 · 目标与评估合同',
+  format: 'JSON 合同',
+  artifact: 'AI 任务目标、成功标准与业务效果合同',
+  platformUse: '在执行前约束任务，在执行后按质量与业务结果验收。',
+  boundary: '它不是第八种语义语言，也不能把未经验证的模型输出变成业务事实。',
+  exampleGoal: '定义 AI 判断“订单是否可以发货”的任务、质量门槛和业务结果。',
+  orderMapping: '把前七项语义能力绑定到一个可验收的订单决策任务。',
+  codeOutcome: '形成一份可由产品、业务、风控和技术共同验收的 AI 任务合同。',
+  syntaxNotes: [
+    'task 定义 AI 要完成的业务任务。',
+    'successCriteria 同时检查版本证据、事实一致性和高风险人工复核。',
+    'businessOutcome 用指标与目标值记录最终业务效果，而不是只记录“已完成”。',
+  ],
+  code: `{
+  "task": "判断订单是否可以发货",
+  "successCriteria": [
+    "只使用已支付且库存已锁定的订单",
+    "说明判断依据与规则版本",
+    "高风险订单必须转人工复核"
+  ],
+  "businessOutcome": {
+    "metric": "误发货率",
+    "target": "<= 0.1%"
+  }
+}`,
+} as const;
+
 export const whyExperienceMatters = [
   {
     number: '01',
@@ -170,6 +545,11 @@ export const governanceBoundaries = [
 ];
 
 export const researchSources = [
+  {
+    page: '第 81—84 页',
+    point:
+      '“7+1”把七类语义规范与 AI 任务目标、质量标准和业务效果评估组合为工程框架。',
+  },
   {
     page: '第 5 页',
     point: '隐性经验显性化为可计算的本体资产，支撑感知、推理与执行。',

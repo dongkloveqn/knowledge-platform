@@ -6,16 +6,17 @@ import { ChallengeAccordion } from './ChallengeAccordion';
 import { ConsensusBoard } from './ConsensusBoard';
 import { DefinitionEvidence } from './DefinitionEvidence';
 import { DefinitionLayers } from './DefinitionLayers';
+import { OntologySemanticFramework } from './OntologySemanticFramework';
 import { RelationalKnowledgeCase } from './RelationalKnowledgeCase';
 import { StandardHero } from './StandardHero';
 import { ValidityLayers } from './ValidityLayers';
 
 type KnowledgeStandardsPageProps = {
-  onNavigate?: (page: PageId) => void;
+  onNavigate: (page: PageId) => void;
 };
 
 export function KnowledgeStandardsPage({
-  onNavigate = () => undefined,
+  onNavigate,
 }: KnowledgeStandardsPageProps) {
   const [resetKey, setResetKey] = useState(0);
 
@@ -26,6 +27,7 @@ export function KnowledgeStandardsPage({
       <DefinitionLayers />
       <DefinitionEvidence />
       <RelationalKnowledgeCase resetKey={resetKey} />
+      <OntologySemanticFramework onNavigate={onNavigate} />
       <ChallengeAccordion resetKey={resetKey} />
       <ValidityLayers />
       <ConsensusBoard />

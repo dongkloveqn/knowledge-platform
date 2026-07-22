@@ -1,12 +1,12 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { KnowledgeStandardsPage } from './KnowledgeStandardsPage';
 import { definitionSourceGroups, judgmentCases } from './knowledgeStandardData';
 
 describe('KnowledgeStandardsPage', () => {
   it('introduces the definition topic and links to granularity admission', () => {
-    render(<KnowledgeStandardsPage />);
+    render(<KnowledgeStandardsPage onNavigate={vi.fn()} />);
 
     expect(
       screen.getByRole('heading', {
@@ -32,8 +32,8 @@ describe('KnowledgeStandardsPage', () => {
     expect(within(reviewPath).getByText('验证与共识')).toBeInTheDocument();
   });
 
-  it('presents the workshop as an eight-chapter reasoning sequence', () => {
-    render(<KnowledgeStandardsPage />);
+  it('preserves the eight reasoning chapters and inserts the semantic bridge after object formation', () => {
+    render(<KnowledgeStandardsPage onNavigate={vi.fn()} />);
 
     expect(
       screen
@@ -45,6 +45,7 @@ describe('KnowledgeStandardsPage', () => {
       '知识资产是什么，以及凭什么正式发布？',
       '这个定义从哪里来，推导到哪里为止？',
       '一句话如何成为可治理的知识资产？',
+      '从合格知识资产到 AI 可用事理模型',
       '为什么这个定义仍然可能不成立？',
       '如何证明定义有效，也证明资产可用？',
       '这次讨论需要形成哪些初步共识？',
@@ -56,7 +57,7 @@ describe('KnowledgeStandardsPage', () => {
 
   it('keeps the participant choice and reveals the platform recommendation', async () => {
     const user = userEvent.setup();
-    render(<KnowledgeStandardsPage />);
+    render(<KnowledgeStandardsPage onNavigate={vi.fn()} />);
 
     const card = screen.getByRole('article', {
       name: '“门店达成率权重为40%”',
@@ -82,7 +83,7 @@ describe('KnowledgeStandardsPage', () => {
 
   it('uses a data-platform experience to expose the candidate-knowledge boundary', async () => {
     const user = userEvent.setup();
-    render(<KnowledgeStandardsPage />);
+    render(<KnowledgeStandardsPage onNavigate={vi.fn()} />);
 
     const card = screen.getByRole('article', {
       name: '资深值班工程师总结的故障处置顺序',
@@ -98,7 +99,7 @@ describe('KnowledgeStandardsPage', () => {
 
   it('uses an underspecified change message as the eighth information-insufficient case', async () => {
     const user = userEvent.setup();
-    render(<KnowledgeStandardsPage />);
+    render(<KnowledgeStandardsPage onNavigate={vi.fn()} />);
 
     expect(judgmentCases).toHaveLength(8);
     expect(judgmentCases[7]).toMatchObject({
@@ -124,7 +125,7 @@ describe('KnowledgeStandardsPage', () => {
 
   it('resets all workshop choices', async () => {
     const user = userEvent.setup();
-    render(<KnowledgeStandardsPage />);
+    render(<KnowledgeStandardsPage onNavigate={vi.fn()} />);
 
     const firstCard = screen.getByRole('article', {
       name: '一份已经审批的绩效制度文档',
@@ -144,7 +145,7 @@ describe('KnowledgeStandardsPage', () => {
   });
 
   it('separates the core definition from formal governance admission', () => {
-    render(<KnowledgeStandardsPage />);
+    render(<KnowledgeStandardsPage onNavigate={vi.fn()} />);
 
     const definitions = screen.getByRole('region', {
       name: '知识资产是什么，以及凭什么正式发布？',
@@ -179,7 +180,7 @@ describe('KnowledgeStandardsPage', () => {
   });
 
   it('traces the definition to standards, research, and enterprise decisions', () => {
-    render(<KnowledgeStandardsPage />);
+    render(<KnowledgeStandardsPage onNavigate={vi.fn()} />);
 
     const evidence = screen.getByRole('region', {
       name: '这个定义从哪里来，推导到哪里为止？',
@@ -227,7 +228,7 @@ describe('KnowledgeStandardsPage', () => {
   });
 
   it('presents four groups of detailed definition evidence with source links', () => {
-    render(<KnowledgeStandardsPage />);
+    render(<KnowledgeStandardsPage onNavigate={vi.fn()} />);
     const library = screen.getByRole('region', { name: '权威依据资料库' });
 
     expect(within(library).getByText('知识、情境与行动')).toBeInTheDocument();
@@ -248,7 +249,7 @@ describe('KnowledgeStandardsPage', () => {
 
   it('expands individual sources and supports expand all and collapse all', async () => {
     const user = userEvent.setup();
-    render(<KnowledgeStandardsPage />);
+    render(<KnowledgeStandardsPage onNavigate={vi.fn()} />);
     const library = screen.getByRole('region', { name: '权威依据资料库' });
     const iso30401 = within(library).getByRole('button', {
       name: /ISO 30401:2018/,
@@ -277,7 +278,7 @@ describe('KnowledgeStandardsPage', () => {
 
   it('expands a challenge into four explicit reasoning layers', async () => {
     const user = userEvent.setup();
-    render(<KnowledgeStandardsPage />);
+    render(<KnowledgeStandardsPage onNavigate={vi.fn()} />);
 
     const trigger = screen.getByRole('button', {
       name: /没有Owner，知识就不存在了吗？/,
@@ -311,7 +312,7 @@ describe('KnowledgeStandardsPage', () => {
 
   it('collapses the open challenge when the discussion is restarted', async () => {
     const user = userEvent.setup();
-    render(<KnowledgeStandardsPage />);
+    render(<KnowledgeStandardsPage onNavigate={vi.fn()} />);
 
     const trigger = screen.getByRole('button', {
       name: /没有Owner，知识就不存在了吗？/,
@@ -325,7 +326,7 @@ describe('KnowledgeStandardsPage', () => {
   });
 
   it('keeps enterprise decisions inside the definition argument', () => {
-    render(<KnowledgeStandardsPage />);
+    render(<KnowledgeStandardsPage onNavigate={vi.fn()} />);
 
     const evidence = screen.getByRole('region', {
       name: '这个定义从哪里来，推导到哪里为止？',
@@ -339,7 +340,7 @@ describe('KnowledgeStandardsPage', () => {
 
   it('builds the RB claim into a contextual knowledge unit and resets it', async () => {
     const user = userEvent.setup();
-    render(<KnowledgeStandardsPage />);
+    render(<KnowledgeStandardsPage onNavigate={vi.fn()} />);
 
     const rbCase = screen.getByRole('region', { name: 'RB关系性案例' });
     expect(within(rbCase).getByText('门店达成率权重为40%')).toBeInTheDocument();
@@ -359,7 +360,7 @@ describe('KnowledgeStandardsPage', () => {
   });
 
   it('separates definition evaluation from five-layer asset evaluation', () => {
-    render(<KnowledgeStandardsPage />);
+    render(<KnowledgeStandardsPage onNavigate={vi.fn()} />);
 
     const definitionEvaluation = screen.getByRole('region', {
       name: '用正例、反例和边界例检验定义',
@@ -402,7 +403,7 @@ describe('KnowledgeStandardsPage', () => {
   });
 
   it('separates current consensus from the next granularity topic', () => {
-    render(<KnowledgeStandardsPage />);
+    render(<KnowledgeStandardsPage onNavigate={vi.fn()} />);
 
     expect(screen.getByText('本次初步共识 v0.1')).toBeInTheDocument();
     expect(screen.getByText('待团队确认')).toBeInTheDocument();
@@ -413,5 +414,57 @@ describe('KnowledgeStandardsPage', () => {
     expect(
       screen.getByText('术语、事实、规则、模型、经验和文档的分类准入'),
     ).toBeInTheDocument();
+  });
+
+  it('keeps only a short semantic bridge between object formation and reverse validation', async () => {
+    const user = userEvent.setup();
+    const onNavigate = vi.fn();
+    render(<KnowledgeStandardsPage onNavigate={onNavigate} />);
+
+    const objectCase = screen.getByRole('region', { name: 'RB关系性案例' });
+    const bridge = screen.getByRole('region', {
+      name: '从合格知识资产到 AI 可用事理模型',
+    });
+    const challenge = screen.getByRole('region', {
+      name: '为什么这个定义仍然可能不成立？',
+    });
+
+    expect(objectCase.compareDocumentPosition(bridge)).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    );
+    expect(bridge.compareDocumentPosition(challenge)).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    );
+    expect(
+      within(bridge).getByText(/05B · 从资格到机器表达/),
+    ).toBeInTheDocument();
+    expect(within(bridge).getByText(/准入先于语义建模/)).toBeInTheDocument();
+    expect(
+      within(bridge).getByText(/完整的 7\+1 教学模块放在“知识的下一步”/),
+    ).toBeInTheDocument();
+    for (const fullName of [
+      'Resource Description Framework',
+      'Web Ontology Language',
+      'Simple Knowledge Organization System',
+      'Semantic Web Rule Language',
+      'Semantic Markup for Web Services',
+      'Open Digital Rights Language',
+      'SPARQL Protocol and RDF Query Language',
+    ]) {
+      expect(within(bridge).queryByText(fullName)).not.toBeInTheDocument();
+    }
+    expect(
+      within(bridge).getByRole('heading', {
+        name: '从合格知识资产到 AI 可用事理模型',
+        level: 2,
+      }),
+    ).toBeInTheDocument();
+
+    await user.click(
+      within(bridge).getByRole('button', {
+        name: '去“知识的下一步”查看完整 7+1',
+      }),
+    );
+    expect(onNavigate).toHaveBeenCalledWith('knowledge-next');
   });
 });

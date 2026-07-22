@@ -24,6 +24,7 @@ import {
   reviewQuestions,
   whyExperienceMatters,
 } from './knowledgeNextData';
+import { SemanticFrameworkPrimer } from './SemanticFrameworkPrimer';
 
 export function KnowledgeNextPage() {
   const [activeStageId, setActiveStageId] = useState(experienceStages[0].id);
@@ -87,7 +88,7 @@ export function KnowledgeNextPage() {
       >
         <header className="kn-section-heading">
           <div>
-            <span className="kn-section-kicker">01A · TWO DECISIONS</span>
+            <span className="kn-section-kicker">02 · TWO DECISIONS</span>
             <h2 id="kn-opening-case-title">
               面对一条规则，为什么专家和新人采取不同动作？
             </h2>
@@ -142,7 +143,7 @@ export function KnowledgeNextPage() {
       >
         <header className="kn-section-heading">
           <div>
-            <span className="kn-section-kicker">02 · REASONING LOOP</span>
+            <span className="kn-section-kicker">03 · REASONING LOOP</span>
             <h2 id="kn-loop-title">事实—事理—行动—反馈闭环</h2>
             <p>
               事理来自经验，但只有进入反馈闭环，才可能从“有人这么做过”走向“组织知道何时这样做”。
@@ -165,13 +166,15 @@ export function KnowledgeNextPage() {
         </div>
       </section>
 
+      <SemanticFrameworkPrimer />
+
       <section
         className="kn-experience-section"
         aria-labelledby="kn-experience-title"
       >
         <header className="kn-section-heading">
           <div>
-            <span className="kn-section-kicker">03 · WHAT TO CAPTURE</span>
+            <span className="kn-section-kicker">05 · WHAT TO CAPTURE</span>
             <h2 id="kn-experience-title">经验不是一句“最佳实践”</h2>
             <p>资产化对象是一次判断的完整上下文，而不是脱离情境的结论。</p>
           </div>
@@ -210,7 +213,7 @@ export function KnowledgeNextPage() {
       >
         <header className="kn-section-heading">
           <div>
-            <span className="kn-section-kicker">04 · EXPERIENCE PIPELINE</span>
+            <span className="kn-section-kicker">06 · EXPERIENCE PIPELINE</span>
             <h2 id="kn-stage-title">五步经验资产化</h2>
             <p>
               点击任一阶段，查看它交付什么、RB
@@ -265,7 +268,7 @@ export function KnowledgeNextPage() {
         <header className="kn-section-heading">
           <div>
             <span className="kn-section-kicker">
-              05 · RB EXCEPTION HANDLING
+              07 · RB EXCEPTION HANDLING
             </span>
             <h2 id="kn-rb-title">RB 异常处置：从专家判断到受控行动</h2>
             <p>
@@ -305,7 +308,7 @@ export function KnowledgeNextPage() {
         <header className="kn-section-heading">
           <div>
             <span className="kn-section-kicker">
-              06 · GOVERNANCE GUARDRAILS
+              08 · GOVERNANCE GUARDRAILS
             </span>
             <h2 id="kn-boundary-title">经验治理边界</h2>
             <p>资产化不是把人的判断神化，也不是把 AI 的概括包装成组织规则。</p>
