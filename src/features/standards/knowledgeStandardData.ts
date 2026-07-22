@@ -513,6 +513,11 @@ export const contextSteps: ContextStep[] = [
     riskSolved: '补充可追溯依据，并允许发现制度与系统冲突。',
   },
   {
+    text: 'Business Owner：陈晓 · 绩效业务负责人',
+    riskSolved:
+      '明确由谁对业务定义、冲突处理、变更发起和到期复核负责；正式发布仍需Reviewer独立审核。',
+  },
+  {
     text: '当前发布版本为v1.0',
     riskSolved: '避免把草案或历史版本当作当前事实。',
   },

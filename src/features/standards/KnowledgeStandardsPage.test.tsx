@@ -2,7 +2,11 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { KnowledgeStandardsPage } from './KnowledgeStandardsPage';
-import { definitionSourceGroups, judgmentCases } from './knowledgeStandardData';
+import {
+  contextSteps,
+  definitionSourceGroups,
+  judgmentCases,
+} from './knowledgeStandardData';
 
 describe('KnowledgeStandardsPage', () => {
   it('introduces the definition topic and links to granularity admission', () => {
@@ -357,6 +361,32 @@ describe('KnowledgeStandardsPage', () => {
     expect(
       within(rbCase).queryByText('属于RB区域绩效模型'),
     ).not.toBeInTheDocument();
+  });
+
+  it('assigns a responsible owner before the knowledge version is published', () => {
+    const ownerIndex = contextSteps.findIndex(({ text }) =>
+      text.includes('Business Owner'),
+    );
+    const sourceIndex = contextSteps.findIndex(({ text }) =>
+      text.includes('来源于已审批制度'),
+    );
+    const versionIndex = contextSteps.findIndex(({ text }) =>
+      text.includes('当前发布版本'),
+    );
+
+    expect(sourceIndex).toBeGreaterThanOrEqual(0);
+    expect(ownerIndex).toBeGreaterThanOrEqual(0);
+    expect(versionIndex).toBeGreaterThanOrEqual(0);
+    expect(
+      contextSteps.filter(({ text }) => text.includes('Business Owner')),
+    ).toHaveLength(1);
+    expect(ownerIndex).toBeGreaterThan(sourceIndex);
+    expect(ownerIndex).toBeLessThan(versionIndex);
+    expect(contextSteps[ownerIndex]).toEqual({
+      text: 'Business Owner：陈晓 · 绩效业务负责人',
+      riskSolved:
+        '明确由谁对业务定义、冲突处理、变更发起和到期复核负责；正式发布仍需Reviewer独立审核。',
+    });
   });
 
   it('separates definition evaluation from five-layer asset evaluation', () => {
